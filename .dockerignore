@@ -1,0 +1,9 @@
+.git
+.idea
+*.iml
+.env
+.env.*
+*.bak
+*.original
+.DS_Store
+target

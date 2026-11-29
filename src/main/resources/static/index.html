@@ -1637,20 +1637,46 @@
 
     async function confirmKaspiPay() {
         if (!kaspiOrder) return;
+
         const btn = document.getElementById('kaspiConfirmBtn');
         btn.disabled = true;
-        btn.textContent = 'Проверяем оплату...';
+        btn.textContent = 'Создаём заказ...';
+
         try {
-            const planLabel = kaspiPlan === '0-0-12' ? 'Рассрочка 0-0-12' : 'Kaspi Gold QR';
-            const paid = kaspiOrder.quick
-                ? await api('/api/payments/quick-kaspi', { method: 'POST', body: JSON.stringify({ productId: kaspiOrder.productId, quantity: 1, kaspiPlan: planLabel }) })
-                : await api('/api/payments/pay', { method: 'POST', body: JSON.stringify({ orderId: kaspiOrder.id, method: 'KASPI_QR', kaspiPlan: planLabel }) });
+            const planLabel = kaspiPlan === '0-0-12'
+                ? 'Рассрочка 0-0-12'
+                : 'Kaspi Gold QR';
+
+            const result = kaspiOrder.quick
+                ? await api('/api/payments/quick-kaspi', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        productId: kaspiOrder.productId,
+                        quantity: 1,
+                        kaspiPlan: planLabel
+                    })
+                })
+                : await api('/api/payments/pay', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        orderId: kaspiOrder.id,
+                        method: 'KASPI_QR',
+                        kaspiPlan: planLabel
+                    })
+                });
+
             closeModal('kaspiModal');
             await loadCatalog();
-            toast('Оплачено через Kaspi.kz! Чек ' + paid.transactionId);
+
+            toast('Заказ создан. Ожидается подтверждение оплаты.');
             openView('profile');
-        } catch (e) { toast(e.message); }
-        finally { btn.disabled = false; btn.textContent = 'Я оплатил в приложении Kaspi.kz ✓'; }
+
+        } catch (e) {
+            toast(e.message || 'Не удалось создать заказ');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Я оплатил в приложении Kaspi.kz ✓';
+        }
     }
 
     // === USER PROFILE PAGE ===
