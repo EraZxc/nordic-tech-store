@@ -985,6 +985,44 @@
         }
     }
 </style>
+
+<style id="nordic-mobile-strict-css">
+  @media (max-width: 900px) {
+    html, body { max-width: 100vw !important; overflow-x: clip !important; }
+    .navbar-inner { padding: 10px 12px !important; gap: 8px !important; }
+    .nav-links { display: none !important; }
+    .nav-actions .seg-pill { display: none !important; }
+    .nav-btn { height: 34px !important; padding: 0 10px !important; font-size: 0.76rem !important; }
+    .shell { padding: 12px 12px 84px !important; }
+    .hero-stage { padding: 20px 14px !important; border-radius: 18px !important; margin-bottom: 20px !important; }
+    .hero-watermark { display: none !important; }
+    .hero-grid { grid-template-columns: 1fr !important; gap: 16px !important; text-align: center; }
+    .hero-card-float { order: -1; max-width: 280px; margin: 0 auto; animation: none !important; }
+    .hero-title { font-size: 1.55rem !important; }
+    .hero-price { font-size: 1.4rem !important; }
+    .hero-cta { justify-content: center; }
+    .hero-cta .btn { flex: 1 1 130px; padding: 10px 12px !important; font-size: 0.8rem !important; }
+    .cat-pills { flex-wrap: nowrap !important; overflow-x: auto !important; padding-bottom: 6px; }
+    .cat-pill { flex-shrink: 0; white-space: nowrap; }
+    .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+    .card-media { height: 132px !important; }
+    .spec-chips { display: none !important; }
+    .card-body { padding: 10px !important; }
+    .card-title { font-size: 0.82rem !important; }
+    .card-price { font-size: 0.95rem !important; }
+    .card-btns { grid-template-columns: 1fr !important; gap: 5px !important; }
+    .card-btns .btn { padding: 7px 8px !important; font-size: 0.74rem !important; width: 100%; }
+    .setup-layout, .map-grid, .profile-layout { grid-template-columns: 1fr !important; }
+    .section-card { padding: 16px 12px !important; border-radius: 18px !important; margin-top: 22px !important; }
+    .modal-mask { align-items: flex-end !important; padding: 0 !important; }
+    .modal-box { max-width: 100% !important; border-radius: 20px 20px 0 0 !important; max-height: 86dvh !important; }
+    input, select, textarea { font-size: 16px !important; }
+  }
+  @media (max-width: 360px) {
+    .products-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+
 </head>
 <body>
 
