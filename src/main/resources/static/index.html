@@ -1164,7 +1164,7 @@
                     <div class="hero-cta">
                         <button type="button" class="btn btn-primary" onclick="heroAddCart()">+ В корзину</button>
                         <button type="button" class="btn btn-kaspi" onclick="heroBuyKaspi()">
-                            <span class="kaspi-icon"><svg viewBox="0 0 32 32" width="15" height="15" fill="none"><path d="M9.2 7.5C10.9 7.5 12.2 8.8 12.2 10.5V21.5C12.2 23.2 10.9 24.5 9.2 24.5C7.5 24.5 6.2 23.2 6.2 21.5V10.5C6.2 8.8 7.5 7.5 9.2 7.5Z" fill="#F14635"/><path d="M22.8 7.8C24.1 8.8 24.3 10.7 23.2 12.0L17.6 18.4L13.5 14.8L18.7 8.4C19.8 7.1 21.6 6.8 22.8 7.8Z" fill="#F14635"/><path d="M16.9 14.3L23.5 20.1C24.7 21.2 24.8 23.1 23.7 24.3C22.6 25.5 20.7 25.6 19.5 24.5L13.3 18.8L16.9 14.3Z" fill="#F14635"/></svg></span>
+                            <span class="kaspi-icon" style="padding:0; overflow:hidden; background:#F14635;"><img src="/images/kaspi.png" alt="Kaspi.kz" style="width:100%; height:100%; object-fit:cover; display:block;"></span>
                             <span>Купить через Kaspi.kz</span>
                         </button>
                     </div>
@@ -1521,7 +1521,7 @@
     <div class="modal-box" style="max-width:410px; padding:0; overflow:hidden;">
         <div class="kaspi-head">
             <div style="display:flex; align-items:center; gap:9px; font-weight:800;">
-                <span class="kaspi-icon" style="width:28px; height:28px;"><svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M9.2 7.5C10.9 7.5 12.2 8.8 12.2 10.5V21.5C12.2 23.2 10.9 24.5 9.2 24.5C7.5 24.5 6.2 23.2 6.2 21.5V10.5C6.2 8.8 7.5 7.5 9.2 7.5Z" fill="#F14635"/><path d="M22.8 7.8C24.1 8.8 24.3 10.7 23.2 12.0L17.6 18.4L13.5 14.8L18.7 8.4C19.8 7.1 21.6 6.8 22.8 7.8Z" fill="#F14635"/><path d="M16.9 14.3L23.5 20.1C24.7 21.2 24.8 23.1 23.7 24.3C22.6 25.5 20.7 25.6 19.5 24.5L13.3 18.8L16.9 14.3Z" fill="#F14635"/></svg></span>
+                <span class="kaspi-icon" style="width:28px; height:28px; padding:0; overflow:hidden; background:#F14635; border:1px solid rgba(255,255,255,0.35);"><img src="/images/kaspi.png" alt="Kaspi.kz" style="width:100%; height:100%; object-fit:cover; display:block;"></span>
                 <span>Kaspi.kz Pay</span>
             </div>
             <button type="button" class="close-btn" onclick="closeModal('kaspiModal')">×</button>
@@ -1591,7 +1591,7 @@
     let kaspiOrder = null;
     let kaspiPlan = 'GOLD';
 
-    const KASPI_SVG = `<span class="kaspi-icon"><svg viewBox="0 0 32 32" width="15" height="15" fill="none"><path d="M9.2 7.5C10.9 7.5 12.2 8.8 12.2 10.5V21.5C12.2 23.2 10.9 24.5 9.2 24.5C7.5 24.5 6.2 23.2 6.2 21.5V10.5C6.2 8.8 7.5 7.5 9.2 7.5Z" fill="#F14635"/><path d="M22.8 7.8C24.1 8.8 24.3 10.7 23.2 12.0L17.6 18.4L13.5 14.8L18.7 8.4C19.8 7.1 21.6 6.8 22.8 7.8Z" fill="#F14635"/><path d="M16.9 14.3L23.5 20.1C24.7 21.2 24.8 23.1 23.7 24.3C22.6 25.5 20.7 25.6 19.5 24.5L13.3 18.8L16.9 14.3Z" fill="#F14635"/></svg></span>`;
+    const KASPI_SVG = `<span class="kaspi-icon" style="padding:0; overflow:hidden; background:#F14635;"><img src="/images/kaspi.png" alt="Kaspi.kz" style="width:100%; height:100%; object-fit:cover; display:block;"></span>`;
 
     function money(val) {
         const num = Number(val || 0);
