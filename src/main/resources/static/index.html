@@ -121,25 +121,6 @@
       input, select { font-size: 16px; }
     }
   </style>
-
-
-<style id="nordic-clean-action-btns">
-  .btn-kaspi {
-    background: #0F5C5C !important;
-    border-color: #0F5C5C !important;
-    color: #FFFFFF !important;
-  }
-  .btn-kaspi:hover {
-    background: #0B4545 !important;
-  }
-  .kaspi-badge-svg,
-  .kaspi-icon-slot,
-  img[alt="Kaspi"],
-  img[alt="Kaspi.kz"] {
-    display: none !important;
-  }
-</style>
-
 </head>
 <body>
 <header>
@@ -168,7 +149,7 @@
         <div class="hero-price" id="hPrice">0 ₸</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:inherit;">
           <button class="btn btn-accent" onclick="heroToCart()">+ В корзину</button>
-          <button class="btn btn-kaspi" onclick="heroKaspi()">Быстрый заказ</button>
+          <button class="btn btn-kaspi" onclick="heroKaspi()"><span class="kaspi-icon-slot"></span> Kaspi.kz</button>
           <button class="btn" onclick="nextHero()">Следующий →</button>
         </div>
         <div class="hero-bar">
@@ -319,14 +300,14 @@
   <div class="modal-card" style="text-align:center;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div style="display:flex; align-items:center; gap:8px; font-weight:800;">
-        <span>Оплата заказа</span>
+        <span class="kaspi-icon-slot"></span><span>Kaspi.kz Pay</span>
       </div>
       <button class="btn btn-sm" onclick="closeMod('kaspiModal')">✕</button>
     </div>
     <div id="kOrder" style="font-size:0.84rem; color:var(--muted);"></div>
     <div id="kSum" style="font-size:1.5rem; font-weight:800; margin:6px 0 12px;"></div>
     <div id="kQr" style="display:flex; justify-content:center; margin:12px 0;"></div>
-    <button class="btn btn-kaspi" style="width:100%;" onclick="confirmKaspi()">Подтвердить заказ</button>
+    <button class="btn btn-kaspi" style="width:100%;" onclick="confirmKaspi()">Подтвердить оплату Kaspi.kz</button>
   </div>
 </div>
 
@@ -354,7 +335,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const KASPI_LOGO_SVG = ``;
+  const KASPI_LOGO_SVG = `<svg class="kaspi-badge-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="9" fill="#F14635"/><circle cx="18" cy="18" r="11" fill="#FFFFFF"/><path d="M13.5 11.2C14.8 11.2 15.8 12.2 15.8 13.5V22.5C15.8 23.8 14.8 24.8 13.5 24.8C12.2 24.8 11.2 23.8 11.2 22.5V13.5C11.2 12.2 12.2 11.2 13.5 11.2Z" fill="#F14635"/><path d="M24.2 11.6C25.1 12.4 25.2 13.8 24.4 14.7L19.9 19.6L16.8 16.8L20.9 12.1C21.7 11.2 23.2 10.9 24.2 11.6Z" fill="#F14635"/><path d="M19.5 16.5L24.5 21.1C25.4 21.9 25.5 23.3 24.7 24.2C23.9 25.1 22.5 25.2 21.6 24.4L16.8 19.9L19.5 16.5Z" fill="#F14635"/></svg>`;
 
   function injectKaspiLogos() {
     document.querySelectorAll('.kaspi-icon-slot').forEach(slot => {
@@ -487,7 +468,7 @@
             <div class="pprice">${fmt(p.price)}</div>
             <div class="pactions">
               <button class="btn btn-accent btn-sm" onclick="addCart(${p.id})">+ В корзину</button>
-              <button class="btn btn-kaspi btn-sm" onclick='payKaspiDirect(${JSON.stringify({id:p.id,title:p.title,price:p.price})})'>${KASPI_LOGO_SVG}<span>Быстрый заказ</span></button>
+              <button class="btn btn-kaspi btn-sm" onclick='payKaspiDirect(${JSON.stringify({id:p.id,title:p.title,price:p.price})})'>${KASPI_LOGO_SVG}<span>Kaspi.kz</span></button>
             </div>
           </div>
         </div>
