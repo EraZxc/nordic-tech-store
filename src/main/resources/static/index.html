@@ -1110,6 +1110,29 @@
   }
 </style>
 
+
+<style id="nordic-hero-fix-css">
+  .hero-watermark {
+    left: auto !important;
+    right: 4% !important;
+    top: 10% !important;
+    transform: none !important;
+    font-size: clamp(3.5rem, 7vw, 6.2rem) !important;
+    line-height: 0.92 !important;
+    z-index: 1 !important;
+    opacity: 0.45 !important;
+  }
+  .hero-card-float {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-card-float img {
+    object-fit: contain !important;
+    padding: 12px;
+    background: #FFFFFF;
+  }
+</style>
+
 </head>
 <body>
 
@@ -2736,6 +2759,36 @@
     setTimeout(() => {
         if (typeof window.initMap === "function") window.initMap();
     }, 250);
+})();
+</script>
+
+
+<script id="nordic-hero-fix-js">
+(function() {
+    function syncHeroCounter() {
+        const list = (typeof products !== "undefined" && Array.isArray(products)) ? products.slice(0, 5) : [];
+        const total = Math.max(1, list.length || 5);
+        const idx = (typeof heroIndex !== "undefined") ? (Number(heroIndex) % total) : 0;
+
+        const numEl = document.getElementById("heroSlideNum");
+        const totEl = document.getElementById("heroSlideTotal");
+        const fillEl = document.getElementById("heroProgressFill");
+
+        if (numEl) numEl.textContent = String(idx + 1).padStart(2, "0");
+        if (totEl) totEl.textContent = String(total).padStart(2, "0");
+        if (fillEl) fillEl.style.width = (((idx + 1) / total) * 100) + "%";
+    }
+
+    const origRenderHero = window.renderHero;
+    if (typeof origRenderHero === "function") {
+        window.renderHero = function() {
+            origRenderHero();
+            syncHeroCounter();
+        };
+    }
+
+    setInterval(syncHeroCounter, 400);
+    syncHeroCounter();
 })();
 </script>
 
