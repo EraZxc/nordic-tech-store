@@ -661,6 +661,42 @@
       .dock-btn.active { color: var(--accent); }
     }
   </style>
+
+<style id="nordic-perfect-hero-photo-css">
+  .hero-media {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    aspect-ratio: 16 / 11 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: var(--shadow-sm) !important;
+    animation: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 290px !important;
+  }
+  .hero-media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    padding: 0 !important;
+    border-radius: 20px !important;
+  }
+  @media (max-width: 900px) {
+    .hero-media {
+      aspect-ratio: 4 / 3 !important;
+      max-width: 320px !important;
+      min-height: 220px !important;
+      margin: 0 auto 12px !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
