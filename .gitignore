@@ -1,0 +1,17 @@
+
+# Maven
+target/
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+application-local.properties
+.DS_Store
