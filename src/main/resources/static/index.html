@@ -2468,7 +2468,7 @@
             `).join('');
             const el = document.getElementById('twogis-map');
             if (!mapConfig.configured || !mapConfig.apiKey) {
-                el.innerHTML = '<div style="padding:36px; text-align:center; color:var(--text-sub);">Выберите удобный пункт самовывоза слева или укажите ключ <code>twogis.api.key</code> в <code>application.properties</code>.</div>';
+                el.innerHTML = '<div style="padding:36px; text-align:center; color:var(--text-sub);">Выберите удобный пункт самовывоза слева <code>twogis.api.key</code> в <code>application.properties</code>.</div>';
                 return;
             }
             const s = document.createElement('script');
