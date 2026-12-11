@@ -2,8 +2,6 @@ package com.nordic.store.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.nordic.store.model.Order;
-import com.nordic.store.model.OrderItem;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +11,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Service
@@ -21,177 +20,133 @@ public class TelegramService {
     private final ObjectMapper objectMapper;
     private final HttpClient httpClient;
 
-    @Value("${telegram.bot.token:}")
-    private String botToken;
+    private volatile String botToken;
+    private volatile String chatId;
 
-    @Value("${telegram.chat.id:}")
-    private String configuredChatId;
-
-    private volatile String cachedChatId = "";
-
-    public TelegramService(ObjectMapper objectMapper) {
+    public TelegramService(
+            ObjectMapper objectMapper,
+            @Value("${telegram.bot.token:}") String botToken,
+            @Value("${telegram.chat.id:}") String chatId) {
         this.objectMapper = objectMapper;
+        this.botToken = botToken != null ? botToken.trim() : "";
+        this.chatId = chatId != null ? chatId.trim() : "";
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(10))
                 .build();
     }
 
-    public boolean isTokenConfigured() {
-        String clean = cleanToken();
-        return !clean.isEmpty() && !clean.startsWith("ВСТАВЬТЕ_");
+    public synchronized void updateConfig(String newToken, String newChatId) {
+        if (newToken != null && !newToken.isBlank()) {
+            this.botToken = newToken.trim();
+        }
+        if (newChatId != null && !newChatId.isBlank()) {
+            this.chatId = newChatId.trim();
+        }
     }
 
-    private String cleanToken() {
-        return botToken == null ? "" : botToken.trim();
-    }
+    public Map<String, Object> getStatus() {
+        Map<String, Object> status = new LinkedHashMap<>();
+        boolean tokenSet = botToken != null && !botToken.isBlank();
+        boolean chatSet = chatId != null && !chatId.isBlank();
 
-    public String resolveChatId() {
-        if (configuredChatId != null && !configuredChatId.trim().isEmpty()
-                && !configuredChatId.trim().startsWith("ВСТАВЬТЕ_")) {
-            return configuredChatId.trim();
-        }
-        if (!cachedChatId.isEmpty()) {
-            return cachedChatId;
-        }
-        if (!isTokenConfigured()) {
-            return "";
-        }
-        try {
-            String url = "https://api.telegram.org/bot" + cleanToken() + "/getUpdates?limit=10";
-            HttpRequest req = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
-                    .timeout(Duration.ofSeconds(10))
-                    .GET()
-                    .build();
-            HttpResponse<String> res = httpClient.send(req, HttpResponse.BodyHandlers.ofString());
-            JsonNode root = objectMapper.readTree(res.body());
-            JsonNode results = root.path("result");
-            if (results.isArray()) {
-                for (int i = results.size() - 1; i >= 0; i--) {
-                    JsonNode item = results.get(i);
-                    JsonNode chat = item.path("message").path("chat");
-                    if (chat.isMissingNode() || chat.path("id").isMissingNode()) {
-                        chat = item.path("my_chat_member").path("chat");
-                    }
-                    if (!chat.isMissingNode() && !chat.path("id").isMissingNode()) {
-                        cachedChatId = chat.path("id").asText();
-                        return cachedChatId;
-                    }
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        return "";
-    }
+        status.put("configured", tokenSet && chatSet);
+        status.put("chatId", chatSet ? chatId : "");
+        status.put("maskedToken", tokenSet ? maskToken(botToken) : "");
 
-    public Map<String, Object> getBotStatus() {
-        Map<String, Object> status = new HashMap<>();
-        boolean tokenOk = isTokenConfigured();
-        status.put("tokenConfigured", tokenOk);
-        if (!tokenOk) {
+        if (!tokenSet) {
             status.put("connected", false);
-            status.put("message", "Укажите telegram.bot.token в application.properties");
+            status.put("botUsername", null);
             return status;
         }
+
         try {
-            String url = "https://api.telegram.org/bot" + cleanToken() + "/getMe";
-            HttpRequest req = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("https://api.telegram.org/bot" + botToken + "/getMe"))
                     .timeout(Duration.ofSeconds(10))
                     .GET()
                     .build();
-            HttpResponse<String> res = httpClient.send(req, HttpResponse.BodyHandlers.ofString());
-            JsonNode root = objectMapper.readTree(res.body());
-            if (root.path("ok").asBoolean(false)) {
-                String username = root.path("result").path("username").asText("");
-                String chatId = resolveChatId();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            JsonNode root = objectMapper.readTree(response.body());
+
+            if (response.statusCode() == 200 && root.path("ok").asBoolean(false)) {
                 status.put("connected", true);
-                status.put("botUsername", "@" + username);
-                status.put("chatId", chatId);
-                status.put("chatReady", !chatId.isEmpty());
-                return status;
+                status.put("botUsername", root.path("result").path("username").asText(""));
             } else {
                 status.put("connected", false);
-                status.put("message", root.path("description").asText("Неверный токен бота"));
-                return status;
+                status.put("error", root.path("description").asText("Ошибка авторизации бота"));
             }
         } catch (Exception e) {
             status.put("connected", false);
-            status.put("message", "Ошибка соединения с Telegram: " + e.getMessage());
-            return status;
+            status.put("error", e.getMessage());
         }
+
+        return status;
     }
 
-    public boolean sendHtmlMessage(String htmlText) {
-        if (!isTokenConfigured()) return false;
-        String chatId = resolveChatId();
-        if (chatId.isEmpty()) return false;
+    public boolean sendTestMessage() {
+        String text = "✅ <b>NORDIC TECH STORE</b>\n"
+                + "Telegram-бот подключён и готов принимать уведомления о заказах.";
+        return sendMessage(text);
+    }
 
+    public void notifyNewOrder(Object orderId, String customerName, String contact, String itemsSummary, String totalFormatted) {
+        String text = "🛒 <b>Новый заказ #" + escapeHtml(String.valueOf(orderId)) + "</b>\n"
+                + "👤 Клиент: " + escapeHtml(customerName) + "\n"
+                + "📞 Контакт: " + escapeHtml(contact) + "\n"
+                + "📦 Состав:\n" + escapeHtml(itemsSummary) + "\n"
+                + "💰 Итого: <b>" + escapeHtml(totalFormatted) + "</b>";
+        sendMessage(text);
+    }
+
+    public void notifyPaymentConfirmed(Object orderId, String paymentMethod, String totalFormatted) {
+        String text = "💳 <b>Оплата подтверждена — заказ #" + escapeHtml(String.valueOf(orderId)) + "</b>\n"
+                + "Способ: " + escapeHtml(paymentMethod) + "\n"
+                + "Сумма: <b>" + escapeHtml(totalFormatted) + "</b>";
+        sendMessage(text);
+    }
+
+    public void notifyOrderStatusChanged(Object orderId, String newStatus) {
+        String text = "🔄 <b>Статус заказа #" + escapeHtml(String.valueOf(orderId)) + " обновлён</b>\n"
+                + "Новый статус: <b>" + escapeHtml(newStatus) + "</b>";
+        sendMessage(text);
+    }
+
+    public boolean sendMessage(String htmlText) {
+        if (botToken == null || botToken.isBlank() || chatId == null || chatId.isBlank()) {
+            return false;
+        }
         try {
-            String url = "https://api.telegram.org/bot" + cleanToken() + "/sendMessage";
-            Map<String, Object> payload = Map.of(
-                    "chat_id", chatId,
-                    "text", htmlText,
-                    "parse_mode", "HTML"
-            );
-            HttpRequest req = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
-                    .header("Content-Type", "application/json")
+            Map<String, Object> payload = new HashMap<>();
+            payload.put("chat_id", chatId);
+            payload.put("text", htmlText);
+            payload.put("parse_mode", "HTML");
+
+            String jsonBody = objectMapper.writeValueAsString(payload);
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("https://api.telegram.org/bot" + botToken + "/sendMessage"))
                     .timeout(Duration.ofSeconds(10))
-                    .POST(HttpRequest.BodyPublishers.ofString(objectMapper.writeValueAsString(payload)))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
                     .build();
-            HttpResponse<String> res = httpClient.send(req, HttpResponse.BodyHandlers.ofString());
-            return res.statusCode() == 200;
-        } catch (Exception ignored) {
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            JsonNode root = objectMapper.readTree(response.body());
+            return response.statusCode() == 200 && root.path("ok").asBoolean(false);
+        } catch (Exception e) {
+            System.err.println("Telegram sendMessage error: " + e.getMessage());
             return false;
         }
     }
 
-    public void notifyNewOrder(Order order) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("🛍 <b>Новый заказ ").append(esc(order.getOrderNumber())).append("</b>\n\n");
-        sb.append("👤 <b>Клиент:</b> ").append(esc(order.getUser().getFullName())).append("\n");
-        sb.append("📞 <b>Телефон:</b> ").append(esc(order.getPhone())).append("\n");
-        sb.append("📍 <b>Адрес:</b> ").append(esc(order.getDeliveryAddress())).append("\n");
-        sb.append("💳 <b>Оплата:</b> ").append(esc(order.getPaymentMethod()))
-          .append(" (").append(esc(order.getPaymentStatus())).append(")\n");
-        if (order.getComment() != null && !order.getComment().isBlank()) {
-            sb.append("💬 <b>Комментарий:</b> ").append(esc(order.getComment())).append("\n");
-        }
-        sb.append("\n<b>Состав заказа:</b>\n");
-        for (OrderItem item : order.getItems()) {
-            sb.append("• ").append(esc(item.getProduct().getTitle()))
-              .append(" × ").append(item.getQuantity())
-              .append(" — ").append(item.getPriceAtPurchase()).append(" ₽\n");
-        }
-        if (order.getPromoCode() != null && !order.getPromoCode().isBlank()) {
-            sb.append("\n🏷 <b>Промокод:</b> ").append(esc(order.getPromoCode()))
-              .append(" (-").append(order.getDiscountAmount()).append(" ₽)");
-        }
-        sb.append("\n💰 <b>Итого: ").append(order.getTotalAmount()).append(" ₽</b>");
-
-        sendHtmlMessage(sb.toString());
+    private String maskToken(String token) {
+        if (token.length() <= 10) return "****";
+        return token.substring(0, 6) + "..." + token.substring(token.length() - 4);
     }
 
-    public void notifyOrderPaid(Order order) {
-        String msg = "✅ <b>Заказ оплачен!</b>\n\n"
-                + "📦 <b>Заказ:</b> " + esc(order.getOrderNumber()) + "\n"
-                + "🧾 <b>Чек:</b> <code>" + esc(order.getTransactionId()) + "</code>\n"
-                + "💳 <b>Способ:</b> " + esc(order.getPaymentStatus()) + "\n"
-                + "💰 <b>Сумма:</b> " + order.getTotalAmount() + " ₽\n"
-                + "📌 <b>Новый статус:</b> " + esc(order.getStatus());
-        sendHtmlMessage(msg);
-    }
-
-    public void notifyOrderStatusChanged(Order order) {
-        String msg = "🔄 <b>Обновлён статус заказа " + esc(order.getOrderNumber()) + "</b>\n"
-                + "👤 Клиент: " + esc(order.getUser().getFullName()) + "\n"
-                + "📌 Статус: <b>" + esc(order.getStatus()) + "</b>";
-        sendHtmlMessage(msg);
-    }
-
-    private String esc(String s) {
-        if (s == null) return "";
-        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    private String escapeHtml(String text) {
+        if (text == null) return "";
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 }

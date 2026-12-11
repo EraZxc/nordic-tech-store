@@ -17,34 +17,27 @@ public class TelegramController {
     }
 
     @GetMapping("/status")
-    public Map<String, Object> getStatus() {
-        return telegramService.getBotStatus();
+    public ResponseEntity> getStatus() {
+        return ResponseEntity.ok(telegramService.getStatus());
+    }
+
+    @PostMapping("/config")
+    public ResponseEntity> updateConfig(@RequestBody Map<String, String> body) {
+        telegramService.updateConfig(body.get("botToken"), body.get("chatId"));
+        return ResponseEntity.ok(telegramService.getStatus());
     }
 
     @PostMapping("/test")
-    public ResponseEntity<?> sendTest() {
-        Map<String, Object> status = telegramService.getBotStatus();
-        if (!Boolean.TRUE.equals(status.get("tokenConfigured"))) {
-            return ResponseEntity.badRequest().body(Map.of(
-                    "message", "Токен бота не указан в application.properties (telegram.bot.token)"
+    public ResponseEntity> sendTest() {
+        if (telegramService.sendTestMessage()) {
+            return ResponseEntity.ok(Map.of(
+                    "success", true,
+                    "message", "Тестовое сообщение отправлено в Telegram"
             ));
         }
-        String chatId = telegramService.resolveChatId();
-        if (chatId.isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of(
-                    "message", "Откройте вашего бота в Telegram и нажмите /start, чтобы система автоматически определила ваш Chat ID"
-            ));
-        }
-        boolean sent = telegramService.sendHtmlMessage(
-                "✦ <b>NORDIC TECH</b>\nTelegram-уведомления успешно подключены! Сюда будут приходить новые заказы и чеки об оплате."
-        );
-        if (!sent) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Не удалось отправить сообщение в Telegram"));
-        }
-        return ResponseEntity.ok(Map.of(
-                "sent", true,
-                "chatId", chatId,
-                "message", "Тестовое сообщение отправлено в Telegram (Chat ID: " + chatId + ")"
+        return ResponseEntity.badRequest().body(Map.of(
+                "success", false,
+                "message", "Не удалось отправить сообщение. Проверьте Bot Token и Chat ID."
         ));
     }
 }

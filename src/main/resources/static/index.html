@@ -2129,5 +2129,114 @@
     setInterval(nextHeroSlide, 6500);
   })();
 </script>
+
+<!-- NORDIC TELEGRAM ADMIN WIDGET -->
+<div id="tgAdminModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:14px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,.45);font-family:inherit;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:18px;">Telegram-бот магазина</h3>
+      <button type="button" onclick="document.getElementById('tgAdminModal').style.display='none'" style="background:none;border:none;color:#9ca3af;font-size:22px;cursor:pointer;">&times;</button>
+    </div>
+    <p id="tgStatusText" style="font-size:13px;color:#d1d5db;margin:0 0 14px;">Проверка подключения...</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input type="password" id="tgBotTokenInput" placeholder="Bot Token от @BotFather" style="padding:10px 12px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:#fff;" />
+      <input type="text" id="tgChatIdInput" placeholder="Chat ID администратора" style="padding:10px 12px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:#fff;" />
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button type="button" onclick="saveTelegramConfig()" style="flex:1;padding:10px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;">Сохранить</button>
+        <button type="button" onclick="testTelegramBot()" style="flex:1;padding:10px;border:1px solid #4b5563;border-radius:8px;background:#1f2937;color:#fff;font-weight:600;cursor:pointer;">Тест</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  function getAuthToken() {
+    return localStorage.getItem('token') || localStorage.getItem('jwt') || '';
+  }
+
+  function mountTelegramButton() {
+    if (document.getElementById('navTelegramBtn')) return;
+    const btn = document.createElement('button');
+    btn.id = 'navTelegramBtn';
+    btn.type = 'button';
+    btn.textContent = 'Telegram-бот';
+    btn.style.cssText = 'display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid #2563eb;background:#1d4ed8;color:#fff;font-size:13px;font-weight:600;cursor:pointer;margin-left:8px;';
+    btn.onclick = function() {
+      document.getElementById('tgAdminModal').style.display = 'flex';
+      window.loadTelegramStatus();
+    };
+    const navTarget = document.querySelector('nav .nav-links, nav .nav-actions, header nav, nav');
+    if (navTarget) {
+      navTarget.appendChild(btn);
+    } else {
+      btn.style.position = 'fixed';
+      btn.style.bottom = '18px';
+      btn.style.left = '18px';
+      btn.style.zIndex = '9998';
+      document.body.appendChild(btn);
+    }
+  }
+
+  window.loadTelegramStatus = async function() {
+    const token = getAuthToken();
+    const btn = document.getElementById('navTelegramBtn');
+    const statusEl = document.getElementById('tgStatusText');
+    if (!token) { if (btn) btn.style.display = 'none'; return; }
+    try {
+      const res = await fetch('/api/telegram/status', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      if (!res.ok) {
+        if (btn) btn.style.display = 'none';
+        return;
+      }
+      if (btn) btn.style.display = 'inline-flex';
+      const data = await res.json();
+      if (data.chatId) document.getElementById('tgChatIdInput').value = data.chatId;
+      if (data.connected) {
+        statusEl.textContent = 'Подключён: @' + data.botUsername + ' (' + data.maskedToken + ')';
+      } else if (data.configured) {
+        statusEl.textContent = 'Ошибка подключения: ' + (data.error || 'проверьте токен');
+      } else {
+        statusEl.textContent = 'Бот не настроен. Укажите Bot Token и Chat ID.';
+      }
+    } catch (e) {
+      if (statusEl) statusEl.textContent = 'Ошибка соединения с сервером';
+    }
+  };
+
+  window.saveTelegramConfig = async function() {
+    const token = getAuthToken();
+    const botToken = document.getElementById('tgBotTokenInput').value.trim();
+    const chatId = document.getElementById('tgChatIdInput').value.trim();
+    const res = await fetch('/api/telegram/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ botToken, chatId })
+    });
+    if (res.ok) {
+      document.getElementById('tgBotTokenInput').value = '';
+      await window.loadTelegramStatus();
+      alert('Настройки Telegram-бота сохранены');
+    }
+  };
+
+  window.testTelegramBot = async function() {
+    const token = getAuthToken();
+    const res = await fetch('/api/telegram/test', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    const data = await res.json();
+    alert(data.message || (res.ok ? 'Отправлено!' : 'Ошибка отправки'));
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    mountTelegramButton();
+    window.loadTelegramStatus();
+  });
+})();
+</script>
+
 </body>
 </html>
