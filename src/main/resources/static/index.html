@@ -683,6 +683,1030 @@
   }
 </style>
 
+<!-- NORDIC THEME SYSTEM HEAD -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style id="nordic-shared-ui">
+  .dt-ico {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.18em;
+    flex-shrink: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  html[data-theme="light"] .dt-ico-accent { color: #0f4c5c; }
+  html[data-theme="light"] .dt-ico-amber { color: #d97706; }
+  html[data-theme="light"] .dt-ico-emerald { color: #16a34a; }
+  html[data-theme="light"] .dt-ico-rose { color: #e11d48; }
+
+  html[data-theme="dark"] .dt-ico-accent { color: #22d3ee; filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.35)); }
+  html[data-theme="dark"] .dt-ico-amber { color: #fbbf24; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35)); }
+  html[data-theme="dark"] .dt-ico-emerald { color: #34d399; filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.35)); }
+  html[data-theme="dark"] .dt-ico-rose { color: #fb7185; filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.35)); }
+
+  /* Кнопка переключения темы */
+  #nordicThemeBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease !important;
+  }
+  html[data-theme="light"] #nordicThemeBtn {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  html[data-theme="light"] #nordicThemeBtn:hover {
+    background: #f1f5f9 !important;
+    border-color: #0f4c5c !important;
+  }
+  html[data-theme="dark"] #nordicThemeBtn {
+    background: rgba(15, 23, 42, 0.85) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(56, 189, 248, 0.38) !important;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+  }
+  html[data-theme="dark"] #nordicThemeBtn:hover {
+    background: rgba(34, 211, 238, 0.14) !important;
+    border-color: #22d3ee !important;
+  }
+  #nordicThemeBtn.nd-floating-fallback {
+    position: fixed !important;
+    bottom: 22px !important;
+    left: 215px !important;
+    z-index: 2147483000 !important;
+    padding: 11px 16px;
+  }
+</style>
+
+<style id="nordic-dark-base">
+
+    :root {
+      --bg-page: #060911;
+      --bg-card: #060911;
+      --bg-soft: #060911;
+      --bg-muted: #94a3b8;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --accent: #0F5C5C;
+      --accent-hover: #0B4545;
+      --accent-tint: #E5F1F0;
+      --border: rgba(148, 163, 184, 0.2);
+      --border-strong: rgba(148, 163, 184, 0.2);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 8px 24px rgba(20, 23, 26, 0.05);
+      --shadow-lg: 0 22px 48px rgba(20, 23, 26, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 10% -5%, rgba(15, 92, 92, 0.07), transparent),
+        radial-gradient(ellipse 65% 40% at 95% 8%, rgba(217, 119, 6, 0.04), transparent);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(245, 244, 240, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0F5C5C, #198282);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-link {
+      position: relative;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      padding: 6px 2px;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--accent); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .seg-pill {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #0e1525;
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .nav-btn {
+      height: 35px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #0e1525;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--bg-soft); }
+    .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .nav-btn.primary:hover { background: var(--accent-hover); }
+    .nav-btn.admin { background: #14171A; border-color: #14171A; color: #FFFFFF; }
+    .nav-btn.tg { background: #E0F2FE; border-color: #BAE6FD; color: #0284C7; font-weight: 700; }
+
+    /* === CONTAINER & BUTTONS === */
+    .shell {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 22px 20px 88px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease), background 0.2s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-dark { background: #14171A; color: #FFFFFF; }
+    .btn-dark:hover:not(:disabled) { background: #2B3038; }
+    .btn-secondary { background: #0e1525; color: var(--text-main); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-soft); }
+    .btn-danger { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 9px; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* === HERO === */
+    .hero-stage {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F3F0E9 58%, #E4F0EF 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 40px 46px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+    }
+    .hero-grid > * { min-width: 0; }
+    .hero-title {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .hero-title span { color: var(--accent); }
+    .hero-desc {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      max-width: 470px;
+      margin-bottom: 18px;
+    }
+    .hero-price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .progress-bar {
+      width: 110px;
+      height: 4px;
+      background: #DCD8CE;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease);
+    }
+    .hero-dot {
+      width: 22px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: #D5D1C7;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hero-dot.active { width: 34px; background: var(--accent); }
+
+    .hero-media {
+      background: #0e1525;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-lg);
+      animation: floatCard 5.5s ease-in-out infinite;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 16px;
+      display: block;
+    }
+
+    /* === CATALOG & FILTERS === */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-pill {
+      background: #0e1525;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-pill.active {
+      background: #14171A;
+      border-color: #14171A;
+      color: #FFFFFF;
+    }
+    .input, .select {
+      background: #0e1525;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+
+    /* === PRODUCT CARDS === */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: #0e1525;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      animation: fadeUp 0.4s var(--ease) both;
+      animation-delay: calc(var(--i, 0) * 35ms);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.2s ease;
+      min-width: 0;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(15, 92, 92, 0.45);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-media {
+      position: relative;
+      height: 205px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .float-icon {
+      position: absolute;
+      top: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(11, 17, 30, 0.86);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .float-icon.wish { right: 10px; }
+    .float-icon.wish.active { color: #DC2626; }
+    .float-icon.cmp { right: 48px; }
+    .float-icon.cmp.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    .stock-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(11, 17, 30, 0.86);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stock-pill.out { color: #DC2626; }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      margin-bottom: 4px;
+    }
+    .card-brand { font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+    .card-rating { background: var(--bg-soft); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .spec-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .card-price { font-size: 1.18rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .inst-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+    .card-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .card-btns .btn { padding: 8px 10px; font-size: 0.78rem; }
+
+    /* === SUITE BLOCKS (MATCH, SETUP, 2GIS) === */
+    .section-card {
+      margin-top: 38px;
+      background: #0e1525;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .match-box { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 15px; padding: 14px; }
+    .match-opt {
+      display: block; width: 100%; text-align: left;
+      background: #0e1525; border: 1px solid var(--border); color: var(--text-main);
+      padding: 8px 10px; border-radius: 9px; font-family: inherit; font-size: 0.8rem; font-weight: 600;
+      margin-top: 6px; cursor: pointer;
+    }
+    .match-opt.active { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+
+    .setup-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .setup-layout > * { min-width: 0; }
+    .setup-slot { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .setup-summary { background: var(--bg-muted); border: 1px solid var(--border-strong); border-radius: 18px; padding: 20px; }
+
+    .map-grid { display: grid; grid-template-columns: 330px 1fr; gap: 18px; margin-top: 14px; }
+    .map-grid > * { min-width: 0; }
+    .store-item { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
+    .store-item.active { border-color: var(--accent); background: var(--accent-tint); }
+    .map-box { min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-soft); }
+    #twogis-map { width: 100%; height: 100%; min-height: 300px; }
+
+    /* === PROFILE & ADMIN === */
+    .profile-layout { display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start; }
+    .profile-layout > * { min-width: 0; }
+    .profile-card { background: #0e1525; border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+    .avatar-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--accent); color: #FFFFFF;
+      font-size: 1.3rem; font-weight: 800; display: grid; place-items: center; margin-bottom: 10px;
+    }
+    .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-tile { background: #0e1525; border: 1px solid var(--border); border-radius: 15px; padding: 14px; }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
+
+    .table-wrap { background: #0e1525; border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-muted); color: var(--text-sub); font-size: 0.74rem; text-transform: uppercase; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+    .field input, .field select { width: 100%; }
+
+    /* === MODALS & DRAWERS === */
+    .modal-mask {
+      position: fixed; inset: 0;
+      background: rgba(20, 23, 26, 0.5);
+      backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease; z-index: 120;
+    }
+    .modal-mask.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: #0e1525; border: 1px solid var(--border); border-radius: 22px;
+      max-width: 680px; width: 100%; max-height: 88dvh; overflow-y: auto;
+      padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-page);
+      font-size: 1.1rem; cursor: pointer; display: grid; place-items: center;
+    }
+
+    .drawer-mask {
+      position: fixed; inset: 0; background: rgba(20, 23, 26, 0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 110;
+    }
+    .drawer-mask.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw);
+      background: #0e1525; border-left: 1px solid var(--border); padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(100%); transition: transform 0.28s var(--ease);
+      z-index: 115; overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .qr-box { width: 190px; height: 190px; margin: 12px auto; padding: 10px; border-radius: 14px; border: 2px solid var(--accent); display: grid; place-items: center; }
+
+    /* === AI CHAT === */
+    .ai-fab {
+      position: fixed; right: 16px; bottom: 18px; z-index: 85;
+      background: var(--accent); color: #FFFFFF; border: none; border-radius: 999px;
+      padding: 11px 17px; font-family: inherit; font-weight: 700; font-size: 0.83rem;
+      cursor: pointer; box-shadow: 0 10px 26px rgba(15, 92, 92, 0.3);
+    }
+    .ai-chat {
+      position: fixed; right: 16px; bottom: 70px; width: min(350px, calc(100vw - 28px));
+      background: #0e1525; border: 1px solid var(--border-strong); border-radius: 18px;
+      box-shadow: var(--shadow-lg); display: none; flex-direction: column; overflow: hidden; z-index: 86;
+    }
+    .ai-chat.open { display: flex; }
+    .ai-log { height: 240px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.83rem; }
+    .ai-bubble { padding: 9px 12px; border-radius: 12px; max-width: 85%; }
+    .ai-bubble.bot { background: var(--bg-soft); align-self: flex-start; }
+    .ai-bubble.user { background: var(--accent); color: #FFFFFF; align-self: flex-end; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #14171A; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .mob-subbar { display: none; }
+    .mobile-dock { display: none; }
+
+    @media (max-width: 900px) {
+      body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+      .nav-links, .nav-actions .seg-pill { display: none; }
+      .navbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand { font-size: 0.96rem; gap: 7px; }
+      .nav-btn { height: 33px; padding: 0 10px; font-size: 0.76rem; }
+      .shell { padding: 14px 12px 32px; }
+
+      .mob-subbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #0e1525;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 7px 10px;
+        margin-bottom: 14px;
+      }
+
+      .hero-stage { padding: 22px 16px; border-radius: 20px; margin-bottom: 24px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 18px; }
+      .hero-media { order: -1; max-width: 260px; width: 100%; margin: 0 auto; animation: none; }
+      .hero-title { font-size: 1.6rem; }
+      .hero-desc { margin-left: auto; margin-right: auto; font-size: 0.85rem; }
+      .hero-price { font-size: 1.5rem; }
+      .hero-cta { justify-content: center; }
+      .hero-cta .btn { flex: 1 1 130px; padding: 10px 12px; font-size: 0.8rem; }
+      .hero-progress { justify-content: center; }
+
+      .cat-pills { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; }
+      .cat-pill { flex-shrink: 0; white-space: nowrap; }
+
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card-media { height: 138px; }
+      .spec-chips { display: none; }
+      .card-body { padding: 11px; }
+      .card-title { font-size: 0.85rem; }
+      .card-price { font-size: 1rem; }
+      .card-btns { grid-template-columns: 1fr; gap: 6px; }
+      .card-btns .btn { width: 100%; padding: 7px 8px; font-size: 0.75rem; }
+
+      .setup-layout, .map-grid, .profile-layout { grid-template-columns: 1fr; }
+      .section-card { padding: 18px 14px; border-radius: 18px; margin-top: 24px; }
+
+      .modal-mask { align-items: flex-end; padding: 0; }
+      .modal-box { max-width: 100%; border-radius: 20px 20px 0 0; padding: 18px 14px calc(20px + env(safe-area-inset-bottom, 0px)); }
+      input, select { font-size: 16px !important; }
+
+      .ai-fab { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); right: 12px; }
+      .ai-chat { bottom: calc(114px + env(safe-area-inset-bottom, 0px)); right: 12px; left: 12px; width: auto; }
+      .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 95;
+        background: rgba(11, 17, 30, 0.86);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      .dock-btn {
+        background: none; border: none; color: var(--text-sub);
+        font-family: inherit; font-size: 0.67rem; font-weight: 700;
+        display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+      }
+      .dock-btn.active { color: var(--accent); }
+    }
+  
+
+  .hero-media {
+    display: none !important;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+  .hero-desc {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .hero-cta,
+  .hero-progress {
+    justify-content: center !important;
+  }
+
+
+  .nc-dropzone {
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1.5px dashed #0f4c5c;
+    border-radius: 12px;
+    background: #131c31;
+    color: #f1f5f9;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .nc-dropzone:hover, .nc-dropzone.dragover {
+    background: #1a253d;
+    border-color: #0d9488;
+  }
+  .nc-dz-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nc-dz-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #0f4c5c;
+    color: #fff;
+  }
+  .nc-dz-preview {
+    margin-top: 8px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: #0e1525;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .nc-dz-preview img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 7px;
+  }
+  #ncModalBg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.55);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .nc-modal {
+    background: #0e1525;
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(0,0,0,.22);
+    color: #f1f5f9;
+  }
+  .nc-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 9px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+</style>
+
+<style id="nordic-dark-tech-theme">
+  :root {
+    --dt-bg: #060911;
+    --dt-surface: rgba(15, 23, 42, 0.78);
+    --dt-border: rgba(148, 163, 184, 0.15);
+    --dt-ink: #f8fafc;
+    --dt-ink-2: #cbd5e1;
+    --dt-muted: #94a3b8;
+    --dt-cyan: #22d3ee;
+    --dt-grad: linear-gradient(135deg, #06b6d4 0%, #3b82f6 52%, #6366f1 100%);
+    --dt-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+  }
+
+  html, body {
+    background-color: var(--dt-bg) !important;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(34, 211, 238, 0.12), transparent 55%),
+      radial-gradient(ellipse 65% 45% at 88% 5%, rgba(99, 102, 241, 0.13), transparent 55%),
+      linear-gradient(rgba(148, 163, 184, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.032) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px !important;
+    background-attachment: fixed !important;
+    color: #f1f5f9 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body, main, section, article, aside, footer, header, nav,
+  h1, h2, h3, h4, h5, h6, p, label, li, td, th, dt, dd, strong, b {
+    color: #f1f5f9;
+  }
+  h1, h2, h3, h4, #heroTitle, #catHeading, #heroPrice {
+    font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+    letter-spacing: -0.025em !important;
+  }
+  a { color: #38bdf8; }
+
+  header, nav, .navbar, .topbar {
+    background: rgba(6, 9, 17, 0.82) !important;
+    backdrop-filter: blur(22px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.16) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  #nav-store, #profileNavBtn, #adminQuickBtn, #adminTgBtn {
+    border-radius: 11px !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    background: rgba(15, 23, 42, 0.72) !important;
+    color: #e2e8f0 !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  #nav-store:hover, #profileNavBtn:hover, #adminQuickBtn:hover, #adminTgBtn:hover {
+    border-color: var(--dt-cyan) !important;
+    color: #ffffff !important;
+    background: rgba(34, 211, 238, 0.12) !important;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.18) !important;
+  }
+
+  #cartCount, #cmpCount, #profWishCount {
+    font-family: 'JetBrains Mono', monospace !important;
+    background: var(--dt-grad) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.38);
+  }
+
+  #heroStage {
+    background:
+      radial-gradient(circle at 82% 24%, rgba(34, 211, 238, 0.18), transparent 46%),
+      radial-gradient(circle at 12% 90%, rgba(99, 102, 241, 0.18), transparent 48%),
+      linear-gradient(145deg, rgba(15, 23, 42, 0.94) 0%, rgba(9, 14, 26, 0.98) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.22) !important;
+    border-radius: 26px !important;
+    box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    overflow: hidden;
+  }
+  #heroTitle { color: #ffffff !important; }
+  #heroDesc { color: #94a3b8 !important; }
+  #heroPrice {
+    color: #38bdf8 !important;
+    -webkit-text-fill-color: #38bdf8 !important;
+    font-family: 'JetBrains Mono', 'Space Grotesk', monospace !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+  }
+  #heroProgressFill {
+    background: var(--dt-grad) !important;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.7) !important;
+  }
+  #heroSlideNum, #heroSlideTotal {
+    font-family: 'JetBrains Mono', monospace !important;
+    color: #38bdf8 !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select, textarea {
+    background: rgba(11, 17, 30, 0.92) !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #22d3ee !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 12px !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important;
+    -webkit-text-fill-color: #94a3b8 !important;
+    opacity: 1 !important;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+  select:focus, textarea:focus {
+    outline: none !important;
+    border-color: var(--dt-cyan) !important;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16) !important;
+  }
+  select option { background: #0c1220; color: #f8fafc; }
+
+  #categoryPills > button, #categoryPills > a, #categoryPills > div {
+    background: rgba(15, 23, 42, 0.76) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border-radius: 999px !important;
+  }
+  #categoryPills > *:hover {
+    border-color: var(--dt-cyan) !important;
+    color: #ffffff !important;
+    background: rgba(34, 211, 238, 0.12) !important;
+  }
+  #categoryPills > *.active, #categoryPills > *[aria-pressed="true"] {
+    background: var(--dt-grad) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 22px rgba(6, 182, 212, 0.35) !important;
+  }
+
+  #catalogGrid > *, #profWishContainer > * {
+    background: linear-gradient(165deg, rgba(19, 28, 49, 0.92) 0%, rgba(11, 16, 29, 0.96) 100%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.15) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    color: #f8fafc !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease !important;
+  }
+  #catalogGrid > *:hover, #profWishContainer > *:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(34, 211, 238, 0.45) !important;
+    box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.78), 0 0 26px rgba(34, 211, 238, 0.14) !important;
+  }
+
+  #matchSection, #setupSection, #mapSection {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.85) 0%, rgba(9, 14, 26, 0.92) 100%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--dt-shadow) !important;
+  }
+  #storesList > * {
+    background: rgba(11, 17, 30, 0.85) !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    border-radius: 16px !important;
+    color: #e2e8f0 !important;
+  }
+  #twogis-map {
+    border-radius: 18px !important;
+    border: 1px solid rgba(56, 189, 248, 0.22) !important;
+    overflow: hidden;
+  }
+
+  #adminStatsRow > *, #profStatsRow > * {
+    background: linear-gradient(155deg, rgba(19, 28, 49, 0.92) 0%, rgba(11, 17, 30, 0.96) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.18) !important;
+    border-radius: 18px !important;
+    color: #f8fafc !important;
+  }
+
+  #cartMask { background: rgba(2, 6, 15, 0.72) !important; backdrop-filter: blur(8px) !important; }
+  #cartDrawer, #productModal > div, #compareModal > div, #authModal > div, #editProdModal > div, .nc-modal {
+    background: linear-gradient(165deg, #0f172a 0%, #090e1a 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.22) !important;
+    color: #f8fafc !important;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.78) !important;
+  }
+  .nc-dropzone {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+  }
+  .nc-dz-preview {
+    background: #131c31 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+  }
+</style>
+
+<script>
+(function() {
+  var saved = 'dark';
+  try { saved = localStorage.getItem('nordic_theme') || 'dark'; } catch (_) {}
+  if (saved !== 'light' && saved !== 'dark') saved = 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  var isLight = saved === 'light';
+  var s1 = document.getElementById('nordic-dark-base');
+  var s2 = document.getElementById('nordic-dark-tech-theme');
+  if (s1) s1.disabled = isLight;
+  if (s2) s2.disabled = isLight;
+})();
+</script>
 </head>
 <body>
 
@@ -2238,5 +3262,2880 @@
 })();
 </script>
 
+<!-- NORDIC PAYMENT GUARD -->
+<script>
+(function() {
+  function findJwt(storage) {
+    try {
+      for (let i = 0; i < storage.length; i++) {
+        const val = storage.getItem(storage.key(i)) || '';
+        const m = val.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+        if (m) return m[0];
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  const origFetch = window.fetch;
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const isPayOrOrder = /\/api\/(payment|payments|orders|kaspi)/i.test(url);
+
+    if (isPayOrOrder) {
+      init = Object.assign({}, init);
+      const headers = new Headers(init.headers || (typeof input !== 'string' && input.headers) || {});
+      const jwt = findJwt(localStorage) || findJwt(sessionStorage);
+      if (jwt && !headers.has('Authorization')) {
+        headers.set('Authorization', 'Bearer ' + jwt);
+      }
+      init.headers = headers;
+    }
+
+    const response = await origFetch.call(this, input, init);
+
+    if (isPayOrOrder && !response.ok) {
+      const clone = response.clone();
+      const raw = await clone.text().catch(() => '');
+      let msg = raw;
+      try {
+        const j = JSON.parse(raw);
+        msg = j.message || j.error || raw;
+      } catch (_) {}
+      console.error('Ошибка оплаты:', response.status, url, raw);
+      if (response.status === 401 || response.status === 403) {
+        alert('Сессия истекла или нет доступа (HTTP ' + response.status + '). Нажмите «Выйти» и войдите заново (admin@store.com / admin123 или свой аккаунт).');
+      } else {
+        alert('Ошибка при оплате (HTTP ' + response.status + '): ' + (msg || 'проверьте заполнение полей заказа'));
+      }
+    }
+    return response;
+  };
+})();
+</script>
+<!-- NORDIC PAY CLICK DEBUG -->
+<script>
+(function() {
+  window.addEventListener('error', function(e) {
+    if (e && e.message && /pay|order|kaspi|modal|null|undefined/i.test(e.message)) {
+      alert('JS ошибка на странице: ' + e.message + ' (строка ' + e.lineno + ')');
+    }
+  });
+  const origOpen = XMLHttpRequest.prototype.open;
+  const origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function(method, url) {
+    this._reqUrl = url;
+    return origOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function() {
+    this.addEventListener('load', function() {
+      if (this.status >= 400 && /payment|orders|kaspi/i.test(this._reqUrl || '')) {
+        alert('Ошибка запроса оплаты (' + this.status + '): ' + (this.responseText || this._reqUrl));
+      }
+    });
+    return origSend.apply(this, arguments);
+  };
+})();
+</script>
+<!-- NORDIC TEST PAY & ADMIN STATUS FIX -->
+<div id="testPayModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:18px;max-width:460px;width:100%;padding:24px;box-shadow:0 24px 48px rgba(15,23,42,.28);font-family:inherit;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">Тестовый платёжный шлюз</span>
+      <button type="button" onclick="closeTestPayModal()" style="background:none;border:none;color:#64748b;font-size:24px;line-height:1;cursor:pointer;">&times;</button>
+    </div>
+    <h3 style="margin:6px 0 4px;font-size:20px;font-weight:800;">Оплата заказа <span id="tpOrderTitle" style="color:#0f4c5c;"></span></h3>
+    <p id="tpOrderAmount" style="margin:0 0 16px;font-size:14px;color:#475569;">Выберите удобный способ тестовой оплаты</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
+      <button type="button" id="tpTabCard" onclick="selectTestPayMethod('CARD')"
+              style="padding:10px 8px;border-radius:10px;border:2px solid #0f4c5c;background:#f0fdfa;color:#0f4c5c;font-size:12px;font-weight:700;cursor:pointer;">
+        💳 Карта
+      </button>
+      <button type="button" id="tpTabKaspi" onclick="selectTestPayMethod('KASPI')"
+              style="padding:10px 8px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;cursor:pointer;">
+        📱 Kaspi.kz
+      </button>
+      <button type="button" id="tpTabApple" onclick="selectTestPayMethod('APPLE_PAY')"
+              style="padding:10px 8px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;cursor:pointer;">
+        🍏 Apple Pay
+      </button>
+    </div>
+
+    <!-- Блок банковской карты -->
+    <div id="tpCardFields" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+      <div>
+        <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">НОМЕР ТЕСТОВОЙ КАРТЫ (VISA / MASTERCARD)</label>
+        <input type="text" id="tpCardNum" value="4400 4301 0000 4242" maxlength="19"
+               style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;font-weight:600;letter-spacing:.04em;" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">СРОК ДЕЙСТВИЯ</label>
+          <input type="text" id="tpCardExp" value="12/28" maxlength="5"
+                 style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">CVV / CVC</label>
+          <input type="password" id="tpCardCvv" value="777" maxlength="4"
+                 style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">ДЕРЖАТЕЛЬ КАРТЫ</label>
+        <input type="text" id="tpCardHolder" value="ERASYL KOZMET"
+               style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;text-transform:uppercase;" />
+      </div>
+    </div>
+
+    <!-- Блок Kaspi / Apple Pay -->
+    <div id="tpAltInfo" style="display:none;padding:16px;margin-bottom:16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;">
+      <div id="tpAltTitle" style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px;">Мгновенная оплата через Kaspi.kz</div>
+      <div id="tpAltDesc" style="font-size:13px;color:#475569;">Тестовое подтверждение списания без комиссии с моментальным чеком в Telegram.</div>
+    </div>
+
+    <div id="tpResultBox" style="display:none;padding:12px;margin-bottom:14px;border-radius:10px;font-size:13px;font-weight:600;"></div>
+
+    <button type="button" id="tpSubmitBtn" onclick="submitTestPayment()"
+            style="width:100%;padding:13px;border:none;border-radius:11px;background:#0f4c5c;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">
+      Подтвердить тестовую оплату
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  let activePayOrder = { orderId: null, orderNumber: '', amountText: '' };
+  let activePayMethod = 'CARD';
+  let cachedOrdersByNum = {};
+
+  const STATUS_LABELS_RU = {
+    'NEW': 'Новый',
+    'CREATED': 'Новый',
+    'PENDING': 'Ожидает обработки',
+    'CONFIRMED': 'Подтверждён',
+    'PAID': 'Оплачен',
+    'PROCESSING': 'В обработке',
+    'SHIPPED': 'В доставке',
+    'DELIVERED': 'Доставлен',
+    'CANCELLED': 'Отменён',
+    'CANCELED': 'Отменён'
+  };
+
+  window.__nordicLiveJwt = window.__nordicLiveJwt || '';
+
+  function isJwtExpired(token) {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return payload.exp && (payload.exp * 1000 < Date.now());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getJwt() {
+    if (window.__nordicLiveJwt && !isJwtExpired(window.__nordicLiveJwt)) {
+      return window.__nordicLiveJwt;
+    }
+    const foundTokens = [];
+    try {
+      for (const store of [localStorage, sessionStorage]) {
+        for (let i = 0; i < store.length; i++) {
+          const v = store.getItem(store.key(i)) || '';
+          const m = v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+          if (m) foundTokens.push(m[0]);
+        }
+      }
+    } catch (_) {}
+    const valid = foundTokens.find(t => !isJwtExpired(t));
+    return valid || foundTokens[0] || '';
+  }
+
+  window.openTestPayModal = function(orderInfo) {
+    activePayOrder = orderInfo || { orderId: null, orderNumber: '', amountText: '' };
+    document.getElementById('tpOrderTitle').textContent = activePayOrder.orderNumber ? ('#' + activePayOrder.orderNumber) : '';
+    document.getElementById('tpOrderAmount').textContent = activePayOrder.amountText
+      ? ('Сумма к оплате: ' + activePayOrder.amountText)
+      : 'Выберите способ тестовой оплаты';
+    const resBox = document.getElementById('tpResultBox');
+    resBox.style.display = 'none';
+    resBox.textContent = '';
+    const btn = document.getElementById('tpSubmitBtn');
+    btn.disabled = false;
+    btn.textContent = 'Подтвердить тестовую оплату';
+    selectTestPayMethod('CARD');
+    document.getElementById('testPayModal').style.display = 'flex';
+  };
+
+  window.closeTestPayModal = function() {
+    document.getElementById('testPayModal').style.display = 'none';
+  };
+
+  window.selectTestPayMethod = function(method) {
+    activePayMethod = method;
+    const tabs = {
+      'CARD': document.getElementById('tpTabCard'),
+      'KASPI': document.getElementById('tpTabKaspi'),
+      'APPLE_PAY': document.getElementById('tpTabApple')
+    };
+    Object.entries(tabs).forEach(([k, el]) => {
+      if (!el) return;
+      const active = k === method;
+      el.style.border = active ? '2px solid #0f4c5c' : '1px solid #cbd5e1';
+      el.style.background = active ? '#f0fdfa' : '#f8fafc';
+      el.style.color = active ? '#0f4c5c' : '#334155';
+    });
+
+    document.getElementById('tpCardFields').style.display = method === 'CARD' ? 'flex' : 'none';
+    const altBox = document.getElementById('tpAltInfo');
+    altBox.style.display = method === 'CARD' ? 'none' : 'block';
+    if (method === 'KASPI') {
+      document.getElementById('tpAltTitle').textContent = 'Тестовая оплата через Kaspi.kz';
+      document.getElementById('tpAltDesc').textContent = 'Симуляция оплаты по Kaspi QR с мгновенным чеком в Telegram.';
+    } else if (method === 'APPLE_PAY') {
+      document.getElementById('tpAltTitle').textContent = 'Тестовая оплата через Apple Pay / Google Pay';
+      document.getElementById('tpAltDesc').textContent = 'Быстрое подтверждение платежа в одно касание.';
+    }
+  };
+
+  window.submitTestPayment = async function() {
+    const btn = document.getElementById('tpSubmitBtn');
+    const resBox = document.getElementById('tpResultBox');
+    btn.disabled = true;
+    btn.textContent = 'Обработка тестового платежа...';
+
+    let paymentMethod = 'Банковская карта';
+    let cardLast4 = '';
+    if (activePayMethod === 'CARD') {
+      const digits = (document.getElementById('tpCardNum').value || '').replace(/\D/g, '');
+      cardLast4 = digits.slice(-4) || '4242';
+      paymentMethod = digits.startsWith('5') ? 'Mastercard' : 'Visa';
+    } else if (activePayMethod === 'KASPI') {
+      paymentMethod = 'Kaspi.kz';
+    } else if (activePayMethod === 'APPLE_PAY') {
+      paymentMethod = 'Apple Pay';
+    }
+
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      const jwt = getJwt();
+      if (jwt) headers['Authorization'] = 'Bearer ' + jwt;
+
+      const res = await fetch('/api/test-payment/pay', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          orderId: activePayOrder.orderId,
+          orderNumber: activePayOrder.orderNumber,
+          paymentMethod,
+          cardLast4
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        resBox.style.display = 'block';
+        resBox.style.background = '#dcfce7';
+        resBox.style.color = '#166534';
+        resBox.textContent = 'Оплата прошла успешно! Чек #' + (data.transactionId || '') + ' отправлен в Telegram.';
+        setTimeout(() => {
+          closeTestPayModal();
+          // Обновляем список заказов на странице без перезагрузки, если есть функция, либо перезагружаем
+          if (typeof loadMyOrders === 'function') loadMyOrders();
+          else if (typeof loadOrders === 'function') loadOrders();
+          else location.reload();
+        }, 1100);
+      } else {
+        resBox.style.display = 'block';
+        resBox.style.background = '#fee2e2';
+        resBox.style.color = '#991b1b';
+        resBox.textContent = data.message || ('Ошибка оплаты: HTTP ' + res.status);
+        btn.disabled = false;
+        btn.textContent = 'Повторить оплату';
+      }
+    } catch (e) {
+      resBox.style.display = 'block';
+      resBox.style.background = '#fee2e2';
+      resBox.style.color = '#991b1b';
+      resBox.textContent = 'Ошибка соединения с сервером';
+      btn.disabled = false;
+      btn.textContent = 'Повторить оплату';
+    }
+  };
+
+  // Перехватываем клики по кнопке "Оплатить заказ" в профиле / карточке заказа
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, a');
+    if (!btn) return;
+    const text = (btn.textContent || '').trim();
+    if (/^Оплатить заказ$/i.test(text) || /^Оплатить$/i.test(text)) {
+      // Ищем номер заказа (ORD-...) и сумму рядом с кнопкой
+      let card = btn.parentElement;
+      let orderNumber = '';
+      let amountText = '';
+      while (card && card !== document.body) {
+        const txt = card.textContent || '';
+        const ordMatch = txt.match(/ORD-[A-Z0-9-]+/i);
+        if (ordMatch) {
+          orderNumber = ordMatch[0];
+          const amtMatch = txt.match(/[\d\s\u00A0]+₸/);
+          if (amtMatch) amountText = amtMatch[0].trim();
+          break;
+        }
+        card = card.parentElement;
+      }
+      if (orderNumber) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const found = cachedOrdersByNum[orderNumber] || {};
+        openTestPayModal({
+          orderId: found.id || null,
+          orderNumber: orderNumber,
+          amountText: amountText
+        });
+      }
+    }
+  }, true);
+
+  // Перехватываем ответы /api/orders, чтобы знать точные статусы и синхронизировать админку
+  const origFetch = window.fetch;
+  window.fetch = async function(input, init) {
+    const res = await origFetch.apply(this, arguments);
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (res.ok && url.includes('/api/orders')) {
+      res.clone().json().then(data => {
+        const list = Array.isArray(data) ? data : (data && Array.isArray(data.content) ? data.content : []);
+        list.forEach(o => {
+          if (o && o.orderNumber) {
+            cachedOrdersByNum[o.orderNumber] = o;
+          }
+        });
+        setTimeout(syncAdminOrderStatuses, 80);
+      }).catch(() => {});
+    }
+    return res;
+  };
+
+  // Исправляем отображение и выбор статусов заказов в админ-панели
+  function syncAdminOrderStatuses() {
+    // 1. Синхронизируем выпадающие списки статусов в админке с реальным статусом заказа из БД
+    document.querySelectorAll('select').forEach(sel => {
+      const opts = Array.from(sel.options);
+      const isOrderStatusSelect = opts.some(o =>
+        /^(NEW|PENDING|CONFIRMED|PROCESSING|SHIPPED|DELIVERED|CANCELLED)$/i.test((o.value || '').trim())
+      );
+      if (!isOrderStatusSelect) return;
+
+      // Локализуем подписи опций в селекте, если они на английском
+      opts.forEach(o => {
+        const code = (o.value || '').trim().toUpperCase();
+        if (STATUS_LABELS_RU[code] && /^[A-Z_]+$/.test((o.textContent || '').trim())) {
+          o.textContent = STATUS_LABELS_RU[code];
+        }
+      });
+
+      // Находим номер заказа в той же строке таблицы или карточке админки
+      let row = sel.parentElement;
+      let ordNum = '';
+      while (row && row !== document.body) {
+        const m = (row.textContent || '').match(/ORD-[A-Z0-9-]+/i);
+        if (m) { ordNum = m[0]; break; }
+        row = row.parentElement;
+      }
+      if (ordNum && cachedOrdersByNum[ordNum] && !sel.dataset.userChanged) {
+        const realStatus = String(cachedOrdersByNum[ordNum].status || '').trim().toUpperCase();
+        const matchingOpt = opts.find(o => (o.value || '').trim().toUpperCase() === realStatus);
+        if (matchingOpt && sel.value !== matchingOpt.value) {
+          sel.value = matchingOpt.value;
+        }
+      }
+
+      if (!sel.dataset.boundSync) {
+        sel.dataset.boundSync = '1';
+        sel.addEventListener('change', () => {
+          sel.dataset.userChanged = '1';
+          if (ordNum && cachedOrdersByNum[ordNum]) {
+            cachedOrdersByNum[ordNum].status = sel.value;
+          }
+        });
+      }
+    });
+
+    // 2. Переводим текстовые бейджи с сырыми кодами статусов (NEW, PROCESSING и т.д.)
+    document.querySelectorAll('span, td, div, p, strong').forEach(el => {
+      if (el.children.length > 0) return;
+      const raw = (el.textContent || '').trim();
+      const upper = raw.toUpperCase();
+      if (STATUS_LABELS_RU[upper] && raw === upper) {
+        el.textContent = STATUS_LABELS_RU[upper];
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setInterval(syncAdminOrderStatuses, 900);
+  });
+})();
+</script>
+<!-- NORDIC NATIVE 2GIS EMBED -->
+<script>
+(function() {
+  const EMBEDDED_KEY = 'f7c1497e-16b7-4d5e-a071-2964267840de';
+  const BRANCHES = [
+    { name: 'NORDIC TECH • Esentai Mall', addr: 'г. Алматы, пр. Аль-Фараби, 77/7', match: /Esentai|Аль-Фараби/i, lngLat: [76.9286, 43.2187] },
+    { name: 'NORDIC TECH • Dostyk Plaza', addr: 'г. Алматы, мкр. Самал-2, 111', match: /Dostyk|Самал/i, lngLat: [76.9567, 43.2336] },
+    { name: 'NORDIC TECH • Абая / Розыбакиева', addr: 'г. Алматы, ул. Розыбакиева, 247', match: /Абая|Розыбакиева/i, lngLat: [76.8925, 43.2367] }
+  ];
+
+  let activeKey = '';
+  let mapglMap = null;
+  let mapglMarker = null;
+  let dg2Map = null;
+  let dg2Marker = null;
+  let renderedBranchSig = '';
+  let isRendering = false;
+
+  function getJwt() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const v = localStorage.getItem(localStorage.key(i)) || '';
+        const m = v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+        if (m) return m[0];
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function findRightPanel() {
+    const openBtn = Array.from(document.querySelectorAll('a, button'))
+      .find(el => /Открыть в 2GIS/i.test(el.textContent || ''));
+    if (!openBtn) return null;
+    let box = openBtn.parentElement;
+    while (box && box !== document.body) {
+      if (/2GIS\s*•\s*АЛМАТЫ|43\.\d+,\s*76\.\d+/i.test(box.textContent || '')) {
+        return { panel: box, actionRow: openBtn.parentElement };
+      }
+      box = box.parentElement;
+    }
+    return { panel: openBtn.parentElement.parentElement, actionRow: openBtn.parentElement };
+  }
+
+  function detectBranch(panelText) {
+    const m = (panelText || '').match(/(43\.\d+)\s*,\s*(76\.\d+)/);
+    const matched = BRANCHES.find(b => b.match.test(panelText || '')) || BRANCHES[0];
+    if (m) {
+      return {
+        name: matched.name,
+        addr: matched.addr,
+        lngLat: [parseFloat(m[2]), parseFloat(m[1])]
+      };
+    }
+    return matched;
+  }
+
+  function loadExternalScript(src, isReady) {
+    return new Promise((resolve, reject) => {
+      if (isReady()) return resolve();
+      let existing = Array.from(document.scripts).find(s => s.src === src);
+      if (existing) {
+        existing.addEventListener('load', () => resolve());
+        existing.addEventListener('error', reject);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('Load failed: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  function moveCamera(branch) {
+    if (mapglMap) {
+      mapglMap.setCenter(branch.lngLat, { animate: true });
+      mapglMap.setZoom(15);
+      if (mapglMarker) mapglMarker.setCoordinates(branch.lngLat);
+    } else if (dg2Map && window.DG) {
+      const latLng = [branch.lngLat[1], branch.lngLat[0]];
+      dg2Map.setView(latLng, 15);
+      if (dg2Marker) {
+        dg2Marker.setLatLng(latLng);
+        dg2Marker.bindPopup('<b>' + branch.name + '</b><br>' + branch.addr).openPopup();
+      }
+    }
+  }
+
+  async function mountDg2Fallback(container, branch) {
+    await loadExternalScript('https://maps.api.2gis.ru/2.0/loader.js?pkg=full', () => window.DG && window.DG.then);
+    window.DG.then(function() {
+      if (!document.body.contains(container)) return;
+      container.innerHTML = '';
+      const latLng = [branch.lngLat[1], branch.lngLat[0]];
+      dg2Map = window.DG.map(container.id, { center: latLng, zoom: 15 });
+      dg2Marker = window.DG.marker(latLng)
+        .addTo(dg2Map)
+        .bindPopup('<b>' + branch.name + '</b><br>' + branch.addr)
+        .openPopup();
+      setTimeout(() => dg2Map && dg2Map.invalidateSize(), 250);
+    });
+  }
+
+  async function buildMapInside(container, branch) {
+    if (isRendering) return;
+    isRendering = true;
+    try {
+      if (mapglMap) {
+        try { mapglMap.destroy(); } catch (_) {}
+        mapglMap = null;
+        mapglMarker = null;
+      }
+      dg2Map = null;
+      dg2Marker = null;
+      container.innerHTML = '';
+
+      if (activeKey) {
+        try {
+          await loadExternalScript('https://mapgl.2gis.com/api/js/v1', () => !!window.mapgl);
+          mapglMap = new window.mapgl.Map(container.id, {
+            center: branch.lngLat,
+            zoom: 15,
+            key: activeKey
+          });
+          mapglMarker = new window.mapgl.Marker(mapglMap, {
+            coordinates: branch.lngLat
+          });
+          // Если MapGL отклонил ключ или не создал canvas за 2.5 сек — переключаемся на 2GIS 2.0
+          setTimeout(() => {
+            if (document.body.contains(container) && !container.querySelector('canvas')) {
+              mountDg2Fallback(container, branch).catch(() => {});
+            }
+          }, 2500);
+          return;
+        } catch (_) {}
+      }
+
+      await mountDg2Fallback(container, branch);
+    } finally {
+      isRendering = false;
+    }
+  }
+
+  async function ensureKeyLoaded() {
+    if (activeKey) return activeKey;
+    activeKey = localStorage.getItem('nordic_2gis_key') || EMBEDDED_KEY || '';
+    try {
+      const res = await fetch('/api/config/2gis');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.apiKey && data.apiKey.trim()) {
+          activeKey = data.apiKey.trim();
+        }
+      }
+    } catch (_) {}
+    return activeKey;
+  }
+
+  async function sync2GisWidget() {
+    const found = findRightPanel();
+    if (!found || !found.panel) return;
+
+    // Кнопка увеличения / уменьшения высоты карты
+    if (!document.getElementById('toggle2GisSizeBtn')) {
+      const coordsEl = Array.from(found.panel.querySelectorAll('*'))
+        .find(el => el.children.length === 0 && /43\.\d+,\s*76\.\d+/.test(el.textContent || ''));
+      if (coordsEl && coordsEl.parentElement) {
+        const sizeBtn = document.createElement('button');
+        sizeBtn.id = 'toggle2GisSizeBtn';
+        sizeBtn.type = 'button';
+        sizeBtn.textContent = 'Карта больше';
+        sizeBtn.style.cssText = 'margin-left:10px;padding:4px 10px;border-radius:999px;border:1px solid rgba(15,76,92,0.35);background:#f0fdfa;color:#0f4c5c;font-size:11px;font-weight:700;cursor:pointer;';
+        sizeBtn.onclick = function() {
+          const c = document.getElementById('native2gisCanvas');
+          if (!c) return;
+          const expanded = c.dataset.expanded === '1';
+          c.style.height = expanded ? '450px' : '620px';
+          c.dataset.expanded = expanded ? '0' : '1';
+          sizeBtn.textContent = expanded ? 'Карта больше' : 'Обычный размер';
+          setTimeout(() => {
+            if (mapglMap && typeof mapglMap.invalidateSize === 'function') mapglMap.invalidateSize();
+            if (dg2Map && typeof dg2Map.invalidateSize === 'function') dg2Map.invalidateSize();
+          }, 260);
+        };
+        coordsEl.parentElement.appendChild(sizeBtn);
+      }
+    }
+
+    // Добавляем кнопку «Токен 2GIS» рядом с координатами в шапке правой карточки
+    if (!document.getElementById('inline2GisKeyBtn')) {
+      const coordsEl = Array.from(found.panel.querySelectorAll('*'))
+        .find(el => el.children.length === 0 && /43\.\d+,\s*76\.\d+/.test(el.textContent || ''));
+      if (coordsEl && coordsEl.parentElement) {
+        const btn = document.createElement('button');
+        btn.id = 'inline2GisKeyBtn';
+        btn.type = 'button';
+        btn.textContent = 'Токен 2GIS';
+        btn.style.cssText = 'margin-left:10px;padding:4px 10px;border-radius:999px;border:1px solid #0f4c5c;background:#ffffff;color:#0f4c5c;font-size:11px;font-weight:700;cursor:pointer;';
+        btn.onclick = async function() {
+          const entered = prompt('Вставьте ваш API-токен 2GIS (MapGL):', activeKey);
+          if (entered === null) return;
+          activeKey = entered.trim();
+          localStorage.setItem('nordic_2gis_key', activeKey);
+          const jwt = getJwt();
+          if (jwt) {
+            await fetch('/api/config/2gis', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt },
+              body: JSON.stringify({ apiKey: activeKey })
+            }).catch(() => {});
+          }
+          const c = document.getElementById('native2gisCanvas');
+          if (c) await buildMapInside(c, detectBranch(found.panel.textContent));
+        };
+        coordsEl.parentElement.appendChild(btn);
+      }
+    }
+
+    const branch = detectBranch(found.panel.textContent);
+    const sig = branch.lngLat.join(',');
+    let canvas = document.getElementById('native2gisCanvas');
+
+    if (!canvas) {
+      canvas = document.createElement('div');
+      canvas.id = 'native2gisCanvas';
+      canvas.style.cssText = 'width:100%;height:450px;min-height:420px;border-radius:12px;transition:height .25s ease;margin:14px 0;overflow:hidden;border:1px solid rgba(15,76,92,0.22);background:#e6f0f0;position:relative;z-index:1;';
+      if (found.actionRow && found.actionRow.parentElement === found.panel) {
+        found.panel.insertBefore(canvas, found.actionRow);
+      } else {
+        found.panel.appendChild(canvas);
+      }
+      renderedBranchSig = sig;
+      await ensureKeyLoaded();
+      await buildMapInside(canvas, branch);
+    } else if (sig !== renderedBranchSig) {
+      renderedBranchSig = sig;
+      moveCamera(branch);
+    }
+  }
+
+  const observer = new MutationObserver(() => {
+    sync2GisWidget();
+  });
+
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+  }
+  setInterval(sync2GisWidget, 600);
+})();
+</script>
+<!-- NORDIC CLOUDINARY UPLOADER -->
+<style>
+  .nc-dropzone {
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1.5px dashed #0f4c5c;
+    border-radius: 12px;
+    background: #f0fdfa;
+    color: #0f172a;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .nc-dropzone:hover, .nc-dropzone.dragover {
+    background: #ccfbf1;
+    border-color: #0d9488;
+  }
+  .nc-dz-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nc-dz-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #0f4c5c;
+    color: #fff;
+  }
+  .nc-dz-preview {
+    margin-top: 8px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+  }
+  .nc-dz-preview img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 7px;
+  }
+  #ncModalBg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.55);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .nc-modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(0,0,0,.22);
+    color: #0f172a;
+  }
+  .nc-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+</style>
+
+<div id="ncModalBg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="nc-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:18px;font-weight:800;">☁️ Настройка Cloudinary CDN</h3>
+      <button type="button" onclick="document.getElementById('ncModalBg').style.display='none'" style="border:none;background:none;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:#475569;margin:0 0 12px;line-height:1.45;">
+      Возьмите бесплатные ключи в <b>Cloudinary Console → Settings → API Keys</b>. После сохранения все фото будут загружаться в облако с авто-сжатием WebP.
+    </p>
+    <label style="font-size:12px;font-weight:700;">Cloud Name</label>
+    <input id="ncCloudName" class="nc-input" placeholder="например: dxyz123abc">
+    <label style="font-size:12px;font-weight:700;">API Key</label>
+    <input id="ncApiKey" class="nc-input" placeholder="например: 849201948271635">
+    <label style="font-size:12px;font-weight:700;">API Secret</label>
+    <input id="ncApiSecret" type="password" class="nc-input" placeholder="••••••••••••••••••••••••">
+    <div id="ncCfgMsg" style="font-size:12px;margin-bottom:10px;font-weight:600;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" onclick="document.getElementById('ncModalBg').style.display='none'" style="padding:8px 14px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">Закрыть</button>
+      <button type="button" onclick="saveCloudinaryKeys()" style="padding:8px 16px;border-radius:9px;border:none;background:#0f4c5c;color:#fff;font-weight:700;cursor:pointer;">Сохранить ключи</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  let mediaStatus = { configured: false, cloudName: '' };
+
+  async function refreshMediaStatus() {
+    try {
+      const r = await fetch('/api/media/status');
+      if (r.ok) {
+        mediaStatus = await r.json();
+        document.querySelectorAll('.nc-dz-badge').forEach(b => {
+          b.textContent = mediaStatus.configured ? ('Cloudinary: ' + mediaStatus.cloudName) : 'Локально (настроить облако)';
+          b.style.background = mediaStatus.configured ? '#0f4c5c' : '#d97706';
+        });
+      }
+    } catch (_) {}
+  }
+
+  window.openCloudinaryModal = function(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('ncCloudName').value = mediaStatus.cloudName || '';
+    document.getElementById('ncCfgMsg').textContent = '';
+    document.getElementById('ncModalBg').style.display = 'flex';
+  };
+
+  window.saveCloudinaryKeys = async function() {
+    const msg = document.getElementById('ncCfgMsg');
+    msg.style.color = '#0f4c5c';
+    msg.textContent = 'Сохранение...';
+    const r = await fetch('/api/media/config', {
+      method: 'POST',
+      headers: npmHeaders(true),
+      body: JSON.stringify({
+        cloudName: document.getElementById('ncCloudName').value,
+        apiKey: document.getElementById('ncApiKey').value,
+        apiSecret: document.getElementById('ncApiSecret').value
+      })
+    });
+    const d = await r.json();
+    if (r.ok && d.success) {
+      msg.style.color = '#16a34a';
+      msg.textContent = '✓ Ключи сохранены! Теперь фото загружаются в Cloudinary CDN.';
+      await refreshMediaStatus();
+      setTimeout(() => { document.getElementById('ncModalBg').style.display = 'none'; }, 900);
+    } else {
+      msg.style.color = '#dc2626';
+      msg.textContent = d.message || 'Ошибка сохранения';
+    }
+  };
+
+  function setNativeInputValue(input, val) {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    setter.call(input, val);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  async function handleFileUpload(file, targetInput, statusEl, prevBox) {
+    if (!file) return;
+    statusEl.textContent = '⏳ Загрузка ' + file.name + '...';
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+      const r = await fetch('/api/media/upload', { method: 'POST', body: fd });
+      const d = await r.json();
+      if (!r.ok || d.error) {
+        statusEl.textContent = '❌ ' + (d.error || 'Ошибка загрузки');
+        return;
+      }
+      setNativeInputValue(targetInput, d.url);
+      const kb = Math.round((d.bytes || file.size) / 1024);
+      statusEl.textContent = '✅ Загружено (' + kb + ' КБ • ' + (d.provider === 'cloudinary' ? 'Cloudinary WebP CDN' : 'Локальный сервер') + ')';
+      prevBox.style.display = 'flex';
+      prevBox.querySelector('img').src = d.url;
+      prevBox.querySelector('.nc-prev-url').textContent = d.url;
+    } catch (err) {
+      statusEl.textContent = '❌ Ошибка сети: ' + err.message;
+    }
+  }
+
+  function attachDropzones() {
+    const inputs = Array.from(document.querySelectorAll('input[type="text"], input[type="url"], input:not([type])'));
+    inputs.forEach(inp => {
+      if (inp.dataset.ncAttached || inp.id.startsWith('nc')) return;
+      const hint = ((inp.placeholder || '') + ' ' + (inp.name || '') + ' ' + (inp.id || '')).toLowerCase();
+      const labelText = inp.previousElementSibling ? (inp.previousElementSibling.textContent || '').toLowerCase() : '';
+      if (!/(image|img|photo|url|фото|изображ|картинк)/i.test(hint + ' ' + labelText)) return;
+      if (inp.offsetParent === null) return;
+
+      inp.dataset.ncAttached = '1';
+      const dz = document.createElement('div');
+      dz.className = 'nc-dropzone';
+      dz.innerHTML = `
+        <div class="nc-dz-row">
+          <span class="nc-dz-text">📁 <b>Перетащите фото с MacBook</b> или нажмите для выбора</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="nc-dz-badge">${mediaStatus.configured ? 'Cloudinary: ' + mediaStatus.cloudName : 'Локально (настроить облако)'}</span>
+            <button type="button" onclick="openCloudinaryModal(event)" style="border:1px solid #0f4c5c;background:#fff;color:#0f4c5c;border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;cursor:pointer;">⚙ Ключи</button>
+          </div>
+        </div>
+        <div class="nc-dz-preview">
+          <img src="" alt="preview">
+          <div style="overflow:hidden;">
+            <div style="font-weight:700;font-size:11.5px;color:#0f4c5c;">Ссылка автоматически подставлена в товар:</div>
+            <div class="nc-prev-url" style="font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:290px;"></div>
+          </div>
+        </div>
+      `;
+
+      const filePicker = document.createElement('input');
+      filePicker.type = 'file';
+      filePicker.accept = 'image/*';
+      filePicker.style.display = 'none';
+
+      const statusEl = dz.querySelector('.nc-dz-text');
+      const prevBox = dz.querySelector('.nc-dz-preview');
+
+      dz.onclick = (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        filePicker.click();
+      };
+      filePicker.onchange = () => handleFileUpload(filePicker.files[0], inp, statusEl, prevBox);
+      dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('dragover'); };
+      dz.ondragleave = () => dz.classList.remove('dragover');
+      dz.ondrop = (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFileUpload(e.dataTransfer.files[0], inp, statusEl, prevBox);
+        }
+      };
+
+      inp.insertAdjacentElement('afterend', dz);
+      dz.insertAdjacentElement('afterend', filePicker);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    refreshMediaStatus();
+    attachDropzones();
+    setInterval(attachDropzones, 1000);
+  });
+})();
+</script>
+<!-- NORDIC THEME SYSTEM BODY -->
+<style>
+  /* Модуль управления товарами — адаптивен к светлой и тёмной теме */
+  #npmFloatBtn {
+    position: fixed !important;
+    bottom: 22px !important;
+    left: 22px !important;
+    z-index: 2147483000 !important;
+    pointer-events: auto !important;
+    padding: 11px 18px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.18s ease, box-shadow 0.2s ease !important;
+  }
+  html[data-theme="light"] #npmFloatBtn {
+    border: none !important;
+    background: #0f4c5c !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 25px rgba(15, 76, 92, 0.35) !important;
+  }
+  html[data-theme="dark"] #npmFloatBtn {
+    border: 1px solid rgba(34, 211, 238, 0.45) !important;
+    background: linear-gradient(135deg, rgba(14, 23, 42, 0.94) 0%, rgba(15, 76, 92, 0.92) 100%) !important;
+    backdrop-filter: blur(14px) !important;
+    color: #f8fafc !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(34, 211, 238, 0.22) !important;
+  }
+  #npmFloatBtn:hover { transform: translateY(-2px); }
+
+  #npmOverlay {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(8px);
+    z-index: 2147483647 !important;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .npm-dialog {
+    border-radius: 20px;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  html[data-theme="light"] .npm-dialog {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.24);
+  }
+  html[data-theme="dark"] .npm-dialog {
+    background: linear-gradient(165deg, #0f172a 0%, #080d18 100%);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #f8fafc;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8);
+  }
+  .npm-head {
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  html[data-theme="light"] .npm-head { background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+  html[data-theme="dark"] .npm-head { background: rgba(15, 23, 42, 0.65); border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+
+  .npm-body { padding: 18px 24px; overflow-y: auto; flex: 1; }
+  .npm-form-box {
+    display: none;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  html[data-theme="light"] .npm-form-box { background: #f8fafc; border: 1px solid #cbd5e1; }
+  html[data-theme="dark"] .npm-form-box { background: rgba(11, 17, 30, 0.9); border: 1px solid rgba(56, 189, 248, 0.24); }
+
+  .npm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .npm-grid { grid-template-columns: 1fr; } }
+  .npm-field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  html[data-theme="light"] .npm-field label { color: #334155; }
+  html[data-theme="dark"] .npm-field label { color: #94a3b8; }
+
+  .npm-field input, .npm-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  html[data-theme="light"] .npm-field input,
+  html[data-theme="light"] .npm-field textarea,
+  html[data-theme="light"] #npmSearchInput {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+  }
+  .npm-upload-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  html[data-theme="light"] .npm-upload-box { border: 1.5px dashed #0f4c5c; background: #f0fdfa; }
+  html[data-theme="dark"] .npm-upload-box { border: 1.5px dashed rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.06); }
+
+  .npm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .npm-table th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 10px 8px;
+  }
+  .npm-table td { padding: 11px 8px; vertical-align: middle; }
+  html[data-theme="light"] .npm-table th { color: #64748b; border-bottom: 1px solid #e2e8f0; }
+  html[data-theme="light"] .npm-table td { border-bottom: 1px solid #f1f5f9; color: #0f172a; }
+  html[data-theme="dark"] .npm-table th { color: #94a3b8; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+  html[data-theme="dark"] .npm-table td { border-bottom: 1px solid rgba(148, 163, 184, 0.1); color: #f8fafc; }
+
+  .npm-btn {
+    padding: 8px 14px;
+    border-radius: 10px !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-theme="light"] .npm-btn { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; }
+  html[data-theme="light"] .npm-btn:hover { background: #f1f5f9; }
+  html[data-theme="light"] .npm-btn-primary { background: #0f4c5c; border-color: #0f4c5c; color: #ffffff; }
+  html[data-theme="light"] .npm-btn-danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+  html[data-theme="dark"] .npm-btn { background: rgba(30, 41, 59, 0.72); border: 1px solid rgba(148, 163, 184, 0.22); color: #e2e8f0; }
+  html[data-theme="dark"] .npm-btn:hover { background: rgba(51, 65, 85, 0.85); border-color: rgba(34, 211, 238, 0.45); color: #ffffff; }
+  html[data-theme="dark"] .npm-btn-primary {
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 60%, #6366f1 100%) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .npm-btn-danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
+</style>
+
+<button id="npmFloatBtn" type="button">
+  <svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+  <span>Каталог (Админ)</span>
+</button>
+
+<div id="npmOverlay">
+  <div class="npm-dialog">
+    <div class="npm-head">
+      <div>
+        <h3 style="margin:0;font-size:18px;font-weight:800;">Управление каталогом</h3>
+        <div style="font-size:12px;opacity:0.72;">Товары PostgreSQL • Цены • Остатки • Облако Cloudinary</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="npm-btn" id="npmCloudKeysBtn">
+          <svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>Cloudinary</span>
+        </button>
+        <button type="button" class="npm-btn npm-btn-primary" id="npmAddBtn">
+          <svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Добавить товар</span>
+        </button>
+        <button type="button" class="npm-btn" id="npmCloseBtn" aria-label="Закрыть">
+          <svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="npm-body">
+      <div id="npmFormBox" class="npm-form-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <strong id="npmFormTitle" style="font-size:15px;">Новый товар</strong>
+          <button type="button" class="npm-btn" id="npmCancelFormBtn">Отмена</button>
+        </div>
+        <input type="hidden" id="npmProdId">
+        <div class="npm-grid">
+          <div class="npm-field">
+            <label>Название товара *</label>
+            <input id="npmProdName" placeholder="Например: MacBook Pro 14 M4">
+          </div>
+          <div class="npm-field">
+            <label>Категория</label>
+            <input id="npmProdCategory" list="npmCatList" placeholder="Ноутбуки">
+            <datalist id="npmCatList">
+              <option value="Ноутбуки">
+              <option value="Смартфоны">
+              <option value="Наушники">
+              <option value="Умные часы">
+              <option value="Аксессуары">
+            </datalist>
+          </div>
+          <div class="npm-field">
+            <label>Бренд</label>
+            <input id="npmProdBrand" placeholder="Apple">
+          </div>
+          <div class="npm-field">
+            <label>Цена (в тенге ₸) *</label>
+            <input id="npmProdPrice" type="number" placeholder="750000">
+          </div>
+          <div class="npm-field">
+            <label>Остаток на складе (шт.)</label>
+            <input id="npmProdStock" type="number" value="10">
+          </div>
+          <div class="npm-field">
+            <label>Ссылка на фото (или загрузите файл ниже)</label>
+            <input id="npmProdImg" placeholder="https://res.cloudinary.com/...">
+          </div>
+        </div>
+
+        <div class="npm-upload-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span id="npmUploadStatus" style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;">
+              <svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Загрузить фото с MacBook (Cloudinary / Локально)</span>
+            </span>
+            <button type="button" class="npm-btn" id="npmPickFileBtn">Выбрать файл</button>
+          </div>
+          <input id="npmFileInput" type="file" accept="image/*" style="display:none;">
+          <img id="npmImgPreview" src="" alt="" style="display:none;margin-top:10px;width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid rgba(148,163,184,0.35);">
+        </div>
+
+        <div class="npm-field" style="margin-top:12px;">
+          <label>Описание и характеристики</label>
+          <textarea id="npmProdDesc" rows="2" placeholder="Краткое описание модели..."></textarea>
+        </div>
+
+        <div id="npmSaveMsg" style="margin-top:9px;font-size:12.5px;font-weight:700;"></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="npm-btn" id="npmCloseFormBtn">Закрыть форму</button>
+          <button type="button" class="npm-btn npm-btn-primary" id="npmSaveBtn">
+            <svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Сохранить товар</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <input id="npmSearchInput" placeholder="Поиск товара по названию или категории..." style="width:100%;box-sizing:border-box;padding:10px 14px;border-radius:11px;font-size:13px;">
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="npm-table">
+          <thead>
+            <tr>
+              <th>Фото</th>
+              <th>Название / Категория</th>
+              <th>Цена</th>
+              <th>Остаток</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="npmTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SUN_SVG = '<svg class="dt-ico dt-ico-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+  const I = {
+    cart: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>',
+    bag: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    search: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    user: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    pin: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    ai: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+    card: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>',
+    star: '<svg class="dt-ico dt-ico-amber" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    truck: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+    shield: '<svg class="dt-ico dt-ico-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
+    box: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+    heart: '<svg class="dt-ico dt-ico-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    send: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+    phone: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    laptop: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" x2="22" y1="20" y2="20"/></svg>',
+    smartphone: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>',
+    headphones: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+    watch: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg>',
+    zap: '<svg class="dt-ico dt-ico-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    check: '<svg class="dt-ico dt-ico-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>',
+    scale: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+    chat: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    settings: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    cloud: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+    edit: '<svg class="dt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+    trash: '<svg class="dt-ico dt-ico-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+    cpu: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>',
+    mail: '<svg class="dt-ico dt-ico-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+    bell: '<svg class="dt-ico dt-ico-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+    tag: '<svg class="dt-ico dt-ico-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>'
+  };
+
+  const EMOJI_MAP = {
+    '🛒': I.cart, '🛍️': I.bag, '🛍': I.bag, '🔍': I.search, '🔎': I.search,
+    '👤': I.user, '👥': I.user, '📍': I.pin, '🗺️': I.pin, '🗺': I.pin,
+    '🤖': I.ai, '✨': I.ai, '🧠': I.ai, '💳': I.card, '💰': I.card, '💵': I.card,
+    '⭐': I.star, '🌟': I.star, '★': I.star, '🚚': I.truck, '🚀': I.zap,
+    '🛡️': I.shield, '🛡': I.shield, '🔒': I.shield, '🔐': I.shield,
+    '📦': I.box, '🎁': I.box, '❤️': I.heart, '❤': I.heart, '🤍': I.heart, '💖': I.heart,
+    '✈️': I.send, '✈': I.send, '📲': I.send, '📞': I.phone, '☎️': I.phone,
+    '💻': I.laptop, '🖥️': I.laptop, '🖥': I.laptop, '📱': I.smartphone,
+    '🎧': I.headphones, '⌚': I.watch, '⚡': I.zap, '🔥': I.zap,
+    '✅': I.check, '✔️': I.check, '✔': I.check, '⚖️': I.scale, '⚖': I.scale,
+    '💬': I.chat, '⚙️': I.settings, '⚙': I.settings, '☁️': I.cloud, '☁': I.cloud,
+    '✏️': I.edit, '✏': I.edit, '📝': I.edit, '🗑️': I.trash, '🗑': I.trash,
+    '🎛️': I.cpu, '🧩': I.cpu, '🎯': I.cpu, '📧': I.mail, '✉️': I.mail, '✉': I.mail,
+    '🔔': I.bell, '🏷️': I.tag, '🏷': I.tag, '🎫': I.tag, '📁': I.cloud, '📷': I.cloud
+  };
+  const EMOJI_RE = new RegExp(
+    Object.keys(EMOJI_MAP).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g'
+  );
+
+  /* --- Переключатель Темная / Светлая --- */
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function updateThemeBtnLabel() {
+    const btn = document.getElementById('nordicThemeBtn');
+    if (!btn) return;
+    if (getTheme() === 'dark') {
+      btn.innerHTML = SUN_SVG + '<span>Светлая</span>';
+      btn.title = 'Переключить на светлую тему';
+    } else {
+      btn.innerHTML = MOON_SVG + '<span>Тёмная</span>';
+      btn.title = 'Переключить на тёмную техно-тему';
+    }
+  }
+
+  function mountThemeButton() {
+    if (document.getElementById('nordicThemeBtn')) return;
+    const btn = document.createElement('button');
+    btn.id = 'nordicThemeBtn';
+    btn.type = 'button';
+    btn.addEventListener('click', function() {
+      applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    });
+
+    const anchor = document.getElementById('profileNavBtn')
+      || document.getElementById('adminQuickBtn')
+      || document.getElementById('nav-store');
+    if (anchor && anchor.parentElement) {
+      anchor.parentElement.insertBefore(btn, anchor);
+    } else {
+      btn.classList.add('nd-floating-fallback');
+      document.body.appendChild(btn);
+    }
+    updateThemeBtnLabel();
+  }
+
+  const LIGHT_BG_SET = new Set([
+    'rgb(255, 255, 255)', 'rgb(248, 250, 252)', 'rgb(249, 250, 251)',
+    'rgb(245, 245, 247)', 'rgb(243, 244, 246)', 'rgb(241, 245, 249)',
+    'rgb(240, 253, 250)', 'rgb(250, 250, 250)', 'rgb(238, 242, 246)'
+  ]);
+
+  function saveOrigInline(el) {
+    if (el.dataset.dtSaved) return;
+    el.dataset.dtSaved = '1';
+    el.dataset.origColor = el.style.getPropertyValue('color');
+    el.dataset.origColorPrio = el.style.getPropertyPriority('color');
+    el.dataset.origFill = el.style.getPropertyValue('-webkit-text-fill-color');
+    el.dataset.origBg = el.style.getPropertyValue('background-color');
+    el.dataset.origBorder = el.style.getPropertyValue('border-color');
+  }
+
+  function restoreLightInlineStyles() {
+    document.querySelectorAll('[data-dt-saved]').forEach(el => {
+      if (el.dataset.origColor) el.style.setProperty('color', el.dataset.origColor, el.dataset.origColorPrio || '');
+      else el.style.removeProperty('color');
+      if (el.dataset.origFill) el.style.setProperty('-webkit-text-fill-color', el.dataset.origFill);
+      else el.style.removeProperty('-webkit-text-fill-color');
+      if (el.dataset.origBg) el.style.setProperty('background-color', el.dataset.origBg);
+      else el.style.removeProperty('background-color');
+      if (el.dataset.origBorder) el.style.setProperty('border-color', el.dataset.origBorder);
+      else el.style.removeProperty('border-color');
+      delete el.dataset.dtSaved;
+    });
+  }
+
+  function parseRgba(str) {
+    if (!str || str === 'transparent') return [0, 0, 0, 0];
+    const m = str.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/);
+    if (!m) return null;
+    return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+  }
+
+  function lum(c) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
+
+  function effectiveBg(el) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const cs = getComputedStyle(cur);
+      const c = parseRgba(cs.backgroundColor);
+      if (c && c[3] > 0.25) return c;
+      cur = cur.parentElement;
+    }
+    return [6, 9, 17, 1];
+  }
+
+  function hasText(el) {
+    const t = el.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || t === 'BUTTON' || t === 'A') return true;
+    for (let i = 0; i < el.childNodes.length; i++) {
+      if (el.childNodes[i].nodeType === 3 && el.childNodes[i].nodeValue.trim()) return true;
+    }
+    return false;
+  }
+
+  function applyDarkInlineFixes() {
+    if (getTheme() !== 'dark') return;
+    document.querySelectorAll('[style]').forEach(el => {
+      if (el.closest('#twogis-map') || el.closest('#npmOverlay') || el.id === 'nordicThemeBtn') return;
+      if (el.tagName === 'IMG' || el.tagName === 'CANVAS' || el.tagName === 'SVG') return;
+      if (el.style.backgroundColor && LIGHT_BG_SET.has(el.style.backgroundColor)) {
+        saveOrigInline(el);
+        el.style.setProperty('background-color', '#10182b', 'important');
+        el.style.setProperty('border-color', 'rgba(148, 163, 184, 0.18)', 'important');
+      }
+    });
+
+    const all = document.body.querySelectorAll('*');
+    for (let i = 0; i < all.length; i++) {
+      const el = all[i];
+      const tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH' || tag === 'IMG' || tag === 'CANVAS' || tag === 'OPTION') continue;
+      if (el.closest('#twogis-map') || el.closest('svg') || el.closest('#npmOverlay') || el.id === 'nordicThemeBtn') continue;
+      if (!hasText(el)) continue;
+
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const fg = parseRgba(cs.color);
+      if (!fg) continue;
+      const bg = effectiveBg(el);
+      const fgL = lum(fg), bgL = lum(bg);
+
+      if (bgL < 0.42 && fgL < 0.5) {
+        saveOrigInline(el);
+        el.style.setProperty('color', '#f1f5f9', 'important');
+        if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)') {
+          el.style.setProperty('-webkit-text-fill-color', '#f1f5f9', 'important');
+        }
+      } else if (bgL > 0.68 && fgL > 0.52) {
+        saveOrigInline(el);
+        el.style.setProperty('color', '#0f172a', 'important');
+      }
+    }
+  }
+
+  function replaceEmojis() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const p = n.parentElement;
+      if (!p || p.closest('#twogis-map')) continue;
+      const t = p.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEXTAREA' || t === 'INPUT' || t === 'OPTION' || t === 'CODE' || t === 'PRE') continue;
+      if (EMOJI_RE.test(n.nodeValue)) nodes.push(n);
+      EMOJI_RE.lastIndex = 0;
+    }
+    nodes.forEach(txt => {
+      const sp = document.createElement('span');
+      sp.style.display = 'contents';
+      const esc = txt.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      sp.innerHTML = esc.replace(EMOJI_RE, m => EMOJI_MAP[m] || m);
+      if (txt.parentNode) txt.parentNode.replaceChild(sp, txt);
+    });
+  }
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('nordic_theme', theme); } catch (_) {}
+
+    const s1 = document.getElementById('nordic-dark-base');
+    const s2 = document.getElementById('nordic-dark-tech-theme');
+    if (s1) s1.disabled = isLight;
+    if (s2) s2.disabled = isLight;
+
+    if (isLight) {
+      restoreLightInlineStyles();
+    } else {
+      setTimeout(applyDarkInlineFixes, 20);
+    }
+    updateThemeBtnLabel();
+  }
+
+  let syncTimer = null;
+  function scheduleSync() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function() {
+      mountThemeButton();
+      replaceEmojis();
+      if (getTheme() === 'dark') applyDarkInlineFixes();
+    }, 40);
+  }
+
+  /* --- Управление товарами (Админ CRUD) --- */
+  let adminProductsCache = [];
+  let catalogChanged = false;
+
+  async function fetchAdminProducts() {
+    const tbody = document.getElementById('npmTableBody');
+    tbody.innerHTML = '<tr><td colspan="5" style="opacity:0.7;">Загрузка товаров...</td></tr>';
+    try {
+      const r = await fetch('/api/admin/products?_t=' + Date.now());
+      if (r.ok) {
+        adminProductsCache = await r.json();
+        renderAdminProductsTable();
+      } else {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#e11d48;">Ошибка загрузки (HTTP ' + r.status + ')</td></tr>';
+      }
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:#e11d48;">Ошибка сети: ' + e.message + '</td></tr>';
+    }
+  }
+
+  function renderAdminProductsTable() {
+    const q = (document.getElementById('npmSearchInput').value || '').toLowerCase();
+    const list = adminProductsCache.filter(p =>
+      (p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q)
+    );
+    const isDark = getTheme() === 'dark';
+    const priceCol = isDark ? '#22d3ee' : '#0f4c5c';
+    const tbody = document.getElementById('npmTableBody');
+    tbody.innerHTML = list.length ? list.map(p => `
+      <tr>
+        <td><img src="${p.imageUrl || 'https://placehold.co/60x60?text=Tech'}" style="width:46px;height:46px;object-fit:cover;border-radius:10px;border:1px solid rgba(148,163,184,0.28);"></td>
+        <td>
+          <div style="font-weight:700;">${p.name || 'Без названия'}</div>
+          <div style="font-size:11.5px;opacity:0.7;">${p.category || 'Электроника'} ${p.brand ? '• ' + p.brand : ''}</div>
+        </td>
+        <td style="font-weight:700;color:${priceCol};white-space:nowrap;">${Math.round(Number(p.price || 0)).toLocaleString('ru-RU')} ₸</td>
+        <td><b>${p.stock ?? 0}</b> шт.</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="npm-btn" onclick="window.npmEdit(${p.id})">${I.edit}<span>Изменить</span></button>
+          <button type="button" class="npm-btn npm-btn-danger" onclick="window.npmDelete(${p.id})" aria-label="Удалить">${I.trash}</button>
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="5" style="opacity:0.7;">Товары не найдены</td></tr>';
+  }
+
+  function openProductForm(prod) {
+    document.getElementById('npmFormBox').style.display = 'block';
+    document.getElementById('npmSaveMsg').textContent = '';
+    document.getElementById('npmFormTitle').textContent = prod ? ('Редактирование: ' + prod.name) : 'Добавление нового товара';
+    document.getElementById('npmProdId').value = prod ? prod.id : '';
+    document.getElementById('npmProdName').value = prod ? (prod.name || '') : '';
+    document.getElementById('npmProdCategory').value = prod ? (prod.category || '') : 'Ноутбуки';
+    document.getElementById('npmProdBrand').value = prod ? (prod.brand || '') : '';
+    document.getElementById('npmProdPrice').value = prod ? (prod.price || '') : '';
+    document.getElementById('npmProdStock').value = prod ? (prod.stock ?? 10) : 10;
+    document.getElementById('npmProdImg').value = prod ? (prod.imageUrl || '') : '';
+    document.getElementById('npmProdDesc').value = prod ? (prod.description || '') : '';
+    document.getElementById('npmUploadStatus').innerHTML = I.cloud + '<span>Загрузить фото с MacBook (Cloudinary / Локально)</span>';
+
+    const prev = document.getElementById('npmImgPreview');
+    if (prod && prod.imageUrl) {
+      prev.src = prod.imageUrl;
+      prev.style.display = 'block';
+    } else {
+      prev.style.display = 'none';
+    }
+  }
+
+  function closeProductForm() { document.getElementById('npmFormBox').style.display = 'none'; }
+
+  window.npmEdit = function(id) {
+    const prod = adminProductsCache.find(x => String(x.id) === String(id));
+    if (prod) openProductForm(prod);
+  };
+
+  window.npmDelete = async function(id) {
+    if (!confirm('Удалить этот товар из каталога?')) return;
+    const r = await fetch('/api/admin/products/' + id, { method: 'DELETE' });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      catalogChanged = true;
+      if (d.message) alert(d.message);
+      await fetchAdminProducts();
+    }
+  };
+
+  async function uploadProductPhoto(file) {
+    if (!file) return;
+    const st = document.getElementById('npmUploadStatus');
+    st.textContent = 'Загрузка ' + file.name + '...';
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+      const r = await fetch('/api/media/upload', { method: 'POST', body: fd });
+      const d = await r.json();
+      if (!r.ok || d.error) {
+        st.textContent = 'Ошибка: ' + (d.error || 'не удалось загрузить');
+        return;
+      }
+      document.getElementById('npmProdImg').value = d.url;
+      const prev = document.getElementById('npmImgPreview');
+      prev.src = d.url;
+      prev.style.display = 'block';
+      st.textContent = 'Фото загружено (' + (d.provider === 'cloudinary' ? 'Cloudinary CDN' : 'Локально') + ')';
+    } catch (e) {
+      st.textContent = 'Ошибка сети: ' + e.message;
+    }
+  }
+
+  async function saveProductItem() {
+    const msg = document.getElementById('npmSaveMsg');
+    const id = document.getElementById('npmProdId').value;
+    const payload = {
+      name: document.getElementById('npmProdName').value.trim(),
+      category: document.getElementById('npmProdCategory').value.trim() || 'Электроника',
+      brand: document.getElementById('npmProdBrand').value.trim(),
+      price: Number(document.getElementById('npmProdPrice').value || 0),
+      stock: Number(document.getElementById('npmProdStock').value || 0),
+      imageUrl: document.getElementById('npmProdImg').value.trim(),
+      description: document.getElementById('npmProdDesc').value.trim()
+    };
+    if (!payload.name || payload.price <= 0) {
+      msg.style.color = '#e11d48';
+      msg.textContent = 'Укажите название товара и цену больше 0';
+      return;
+    }
+    msg.style.color = '#06b6d4';
+    msg.textContent = 'Сохранение в PostgreSQL...';
+    try {
+      const url = id ? ('/api/admin/products/' + id) : '/api/admin/products';
+      const method = id ? 'PUT' : 'POST';
+      const r = await fetch(url, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && !d.error) {
+        catalogChanged = true;
+        msg.style.color = '#16a34a';
+        msg.textContent = 'Товар сохранён';
+        closeProductForm();
+        await fetchAdminProducts();
+      } else {
+        msg.style.color = '#e11d48';
+        msg.textContent = d.error || ('Ошибка сохранения (HTTP ' + r.status + ')');
+      }
+    } catch (e) {
+      msg.style.color = '#e11d48';
+      msg.textContent = 'Ошибка сети: ' + e.message;
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('npmOverlay').style.display = 'none';
+    if (catalogChanged) window.location.reload();
+  }
+
+  document.getElementById('npmFloatBtn').addEventListener('click', function() {
+    document.getElementById('npmOverlay').style.display = 'flex';
+    fetchAdminProducts();
+  });
+  document.getElementById('npmOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+  document.getElementById('npmCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('npmAddBtn').addEventListener('click', function() { openProductForm(null); });
+  document.getElementById('npmCancelFormBtn').addEventListener('click', closeProductForm);
+  document.getElementById('npmCloseFormBtn').addEventListener('click', closeProductForm);
+  document.getElementById('npmSaveBtn').addEventListener('click', saveProductItem);
+  document.getElementById('npmSearchInput').addEventListener('input', renderAdminProductsTable);
+  document.getElementById('npmPickFileBtn').addEventListener('click', function() { document.getElementById('npmFileInput').click(); });
+  document.getElementById('npmFileInput').addEventListener('change', function() { uploadProductPhoto(this.files[0]); });
+  document.getElementById('npmCloudKeysBtn').addEventListener('click', function(e) { if (window.openCloudinaryModal) window.openCloudinaryModal(e); });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleSync);
+  else scheduleSync();
+  window.addEventListener('load', scheduleSync);
+  document.addEventListener('click', scheduleSync, true);
+  new MutationObserver(scheduleSync).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- NORDIC 2FA MODULE -->
+<style>
+  #tfaProfileCard {
+    margin: 18px 0;
+    padding: 20px 22px;
+    border-radius: 18px;
+    transition: all 0.2s ease;
+  }
+  html[data-theme="light"] #tfaProfileCard {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+  }
+  html[data-theme="dark"] #tfaProfileCard {
+    background: linear-gradient(155deg, rgba(19, 28, 49, 0.92) 0%, rgba(11, 17, 30, 0.96) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    color: #f8fafc;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+  .tfa-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tfa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tfa-badge-on {
+    background: rgba(16, 185, 129, 0.16);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  .tfa-badge-off {
+    background: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+    border: 1px solid rgba(245, 158, 11, 0.32);
+  }
+  html[data-theme="dark"] .tfa-badge-off { color: #fbbf24; }
+  html[data-theme="dark"] .tfa-badge-on { color: #34d399; }
+
+  .tfa-setup-grid {
+    display: grid;
+    grid-template-columns: 204px 1fr;
+    gap: 20px;
+    margin-top: 16px;
+    align-items: start;
+  }
+  @media (max-width: 680px) { .tfa-setup-grid { grid-template-columns: 1fr; } }
+
+  .tfa-qr-frame {
+    background: #ffffff !important;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+    width: 200px;
+    height: 200px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tfa-qr-frame { overflow: hidden !important; }
+  .tfa-qr-frame img { display: block !important; width: 176px !important; height: 176px !important; max-width: 176px !important; max-height: 176px !important; object-fit: contain !important; margin: 0 !important; }
+  .tfa-qr-frame canvas { display: none !important; }
+
+  .tfa-code-box {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 10px;
+    letter-spacing: 0.06em;
+    word-break: break-all;
+  }
+  html[data-theme="light"] .tfa-code-box { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f4c5c; }
+  html[data-theme="dark"] .tfa-code-box { background: #070b14; border: 1px solid rgba(56, 189, 248, 0.25); color: #22d3ee; }
+
+  .tfa-otp-input {
+    width: 220px;
+    max-width: 100%;
+    padding: 11px 14px;
+    border-radius: 11px;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 20px !important;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-align: center;
+  }
+  html[data-theme="light"] .tfa-otp-input { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; }
+  html[data-theme="dark"] .tfa-otp-input { background: #070b14; border: 1.5px solid rgba(56, 189, 248, 0.35); color: #f8fafc; }
+
+  #tfaLoginOverlay {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(2, 6, 15, 0.78);
+    backdrop-filter: blur(10px);
+    z-index: 2147483647 !important;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .tfa-login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 22px;
+    padding: 26px;
+    text-align: center;
+  }
+  html[data-theme="light"] .tfa-login-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.24);
+  }
+  html[data-theme="dark"] .tfa-login-card {
+    background: linear-gradient(165deg, #0f172a 0%, #080d18 100%);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #f8fafc;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+  }
+  .tfa-btn {
+    padding: 9px 16px;
+    border-radius: 10px !important;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  html[data-theme="light"] .tfa-btn { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; }
+  html[data-theme="light"] .tfa-btn-primary { background: #0f4c5c; border: 1px solid #0f4c5c; color: #ffffff; }
+  html[data-theme="light"] .tfa-btn-danger { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+
+  html[data-theme="dark"] .tfa-btn { background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(148, 163, 184, 0.25); color: #e2e8f0; }
+  html[data-theme="dark"] .tfa-btn-primary {
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 60%, #6366f1 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .tfa-btn-danger { background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.38); color: #fda4af; }
+</style>
+
+<div id="tfaLoginOverlay">
+  <div class="tfa-login-card">
+    <div style="width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.35);color:#06b6d4;display:flex;align-items:center;justify-content:center;">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
+    <h3 style="margin:0 0 6px;font-size:20px;font-weight:800;">Подтверждение входа (2FA)</h3>
+    <div id="tfaLoginSub" style="font-size:13px;opacity:0.75;margin-bottom:16px;">
+      Введите 6-значный код из Google Authenticator или резервный код
+    </div>
+    <input id="tfaLoginInput" class="tfa-otp-input" maxlength="16" autocomplete="one-time-code" placeholder="000000" style="width:100%;box-sizing:border-box;">
+    <div id="tfaLoginErr" style="min-height:20px;margin-top:10px;font-size:12.5px;font-weight:700;color:#e11d48;"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+      <button type="button" class="tfa-btn" id="tfaLoginCancelBtn" style="flex:1;">Отмена</button>
+      <button type="button" class="tfa-btn tfa-btn-primary" id="tfaLoginSubmitBtn" style="flex:1.4;">Подтвердить вход</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const origFetch = window.fetch.bind(window);
+  let lastCheckedEmail = '';
+  let tfaEnabledState = false;
+
+  /* 1. Перехват /api/auth/login для проверки 2FA перед выдачей сессии */
+  function askTwoFactorCode(email) {
+    return new Promise(function(resolve) {
+      const ov = document.getElementById('tfaLoginOverlay');
+      const inp = document.getElementById('tfaLoginInput');
+      const err = document.getElementById('tfaLoginErr');
+      const sub = document.getElementById('tfaLoginSub');
+      const okBtn = document.getElementById('tfaLoginSubmitBtn');
+      const cancelBtn = document.getElementById('tfaLoginCancelBtn');
+
+      sub.textContent = 'Аккаунт ' + email + ' защищён 2FA. Введите 6-значный код из приложения или резервный код:';
+      inp.value = '';
+      err.textContent = '';
+      ov.style.display = 'flex';
+      setTimeout(function() { inp.focus(); }, 60);
+
+      function cleanup() {
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+        inp.onkeydown = null;
+        ov.style.display = 'none';
+      }
+
+      async function verifyNow() {
+        const code = inp.value.trim();
+        if (!code) {
+          err.textContent = 'Введите код из Google Authenticator';
+          return;
+        }
+        okBtn.disabled = true;
+        err.style.color = '#06b6d4';
+        err.textContent = 'Проверка кода...';
+        try {
+          const vr = await origFetch('/api/2fa/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, code: code })
+          });
+          const vd = await vr.json().catch(() => ({}));
+          if (vr.ok && vd.valid) {
+            cleanup();
+            okBtn.disabled = false;
+            resolve(true);
+            return;
+          }
+          err.style.color = '#e11d48';
+          err.textContent = vd.error || 'Неверный код 2FA';
+        } catch (e) {
+          err.style.color = '#e11d48';
+          err.textContent = 'Ошибка сети: ' + e.message;
+        }
+        okBtn.disabled = false;
+        inp.focus();
+      }
+
+      okBtn.onclick = verifyNow;
+      cancelBtn.onclick = function() {
+        cleanup();
+        resolve(false);
+      };
+      inp.onkeydown = function(ev) {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          verifyNow();
+        }
+      };
+    });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+
+    if (method === 'POST' && url.indexOf('/api/auth/login') !== -1) {
+      let reqEmail = '';
+      try {
+        if (init && typeof init.body === 'string') {
+          const parsed = JSON.parse(init.body);
+          reqEmail = (parsed.email || '').trim().toLowerCase();
+        }
+      } catch (_) {}
+
+      const resp = await origFetch(input, init);
+      if (!resp.ok) return resp;
+
+      if (!reqEmail) {
+        try {
+          const cloneData = await resp.clone().json();
+          reqEmail = ((cloneData.user && cloneData.user.email) || cloneData.email || '').trim().toLowerCase();
+        } catch (_) {}
+      }
+      if (!reqEmail) return resp;
+
+      try {
+        const stResp = await origFetch('/api/2fa/status?email=' + encodeURIComponent(reqEmail));
+        const stData = await stResp.json().catch(() => ({}));
+        if (stData && stData.enabled) {
+          const passed = await askTwoFactorCode(reqEmail);
+          if (!passed) {
+            return new Response(
+              JSON.stringify({ message: 'Вход отменён: требуется подтверждение 2FA', error: 'Требуется код 2FA' }),
+              { status: 401, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+        }
+      } catch (_) {}
+      return resp;
+    }
+    return origFetch(input, init);
+  };
+
+  /* 2. Определение email текущего пользователя в профиле */
+  function detectCurrentEmail() {
+    const el = document.getElementById('profDisplayEmail');
+    if (el && el.textContent && el.textContent.indexOf('@') !== -1) {
+      return el.textContent.trim().toLowerCase();
+    }
+    try {
+      for (const st of [localStorage, sessionStorage]) {
+        for (let i = 0; i < st.length; i++) {
+          const val = st.getItem(st.key(i)) || '';
+          const m = val.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+          if (m) {
+            const p = JSON.parse(atob(m[0].split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+            const cand = p.email || p.sub || '';
+            if (cand.indexOf('@') !== -1) return cand.trim().toLowerCase();
+          }
+        }
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  /* 3. Карточка управления 2FA в личном кабинете (#view-profile) */
+  function mountProfileCard() {
+    const viewProf = document.getElementById('view-profile');
+    if (!viewProf || document.getElementById('tfaProfileCard')) return;
+
+    const card = document.createElement('div');
+    card.id = 'tfaProfileCard';
+    card.innerHTML = `
+      <div class="tfa-head">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:42px;height:42px;border-radius:12px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.3);color:#06b6d4;display:flex;align-items:center;justify-content:center;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong style="font-size:16px;">Двухфакторная аутентификация (2FA)</strong>
+              <span id="tfaStatusBadge" class="tfa-badge tfa-badge-off">Загрузка...</span>
+            </div>
+            <div style="font-size:12.5px;opacity:0.74;margin-top:2px;">Защита аккаунта через Google Authenticator, Apple Passwords или Яндекс Ключ</div>
+          </div>
+        </div>
+        <div id="tfaActionBtns">
+          <button type="button" class="tfa-btn tfa-btn-primary" id="tfaStartSetupBtn">Подключить 2FA</button>
+          <button type="button" class="tfa-btn tfa-btn-danger" id="tfaOpenDisableBtn" style="display:none;">Отключить 2FA</button>
+        </div>
+      </div>
+
+      <div id="tfaSetupPane" style="display:none;">
+        <div class="tfa-setup-grid">
+          <div class="tfa-qr-frame" id="tfaQrBox"></div>
+          <div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:6px;">1. Отсканируйте QR-код в приложении-аутентификаторе</div>
+            <div style="font-size:12px;opacity:0.75;margin-bottom:8px;">Если нет камеры под рукой — введите ключ вручную:</div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+              <div id="tfaSecretText" class="tfa-code-box" style="flex:1;"></div>
+              <button type="button" class="tfa-btn" id="tfaCopySecretBtn">Копировать</button>
+            </div>
+            <div style="font-size:12px;opacity:0.78;margin-bottom:12px;">
+              Резервный код восстановления (сохраните): <b id="tfaBackupText" style="font-family:'JetBrains Mono',monospace;"></b>
+            </div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:6px;">2. Введите 6-значный код из приложения для активации:</div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input id="tfaEnableInput" class="tfa-otp-input" maxlength="6" placeholder="000000">
+              <button type="button" class="tfa-btn tfa-btn-primary" id="tfaConfirmEnableBtn">Подтвердить и включить</button>
+              <button type="button" class="tfa-btn" id="tfaCancelSetupBtn">Отмена</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tfaDisablePane" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.2);">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Для отключения 2FA введите текущий код из приложения или резервный код:</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input id="tfaDisableInput" class="tfa-otp-input" maxlength="16" placeholder="000000">
+          <button type="button" class="tfa-btn tfa-btn-danger" id="tfaConfirmDisableBtn">Отключить защиту</button>
+          <button type="button" class="tfa-btn" id="tfaCancelDisableBtn">Отмена</button>
+        </div>
+      </div>
+
+      <div id="tfaProfileMsg" style="margin-top:10px;font-size:12.5px;font-weight:700;"></div>
+    `;
+
+    const statsRow = document.getElementById('profStatsRow');
+    if (statsRow && statsRow.parentElement) {
+      statsRow.insertAdjacentElement('afterend', card);
+    } else {
+      viewProf.appendChild(card);
+    }
+
+    document.getElementById('tfaStartSetupBtn').addEventListener('click', startTwoFactorSetup);
+    document.getElementById('tfaCancelSetupBtn').addEventListener('click', function() {
+      document.getElementById('tfaSetupPane').style.display = 'none';
+      document.getElementById('tfaProfileMsg').textContent = '';
+    });
+    document.getElementById('tfaCopySecretBtn').addEventListener('click', function() {
+      const s = document.getElementById('tfaSecretText').textContent.trim();
+      if (navigator.clipboard && s) {
+        navigator.clipboard.writeText(s);
+        this.textContent = 'Скопировано';
+        const btn = this;
+        setTimeout(function() { btn.textContent = 'Копировать'; }, 1500);
+      }
+    });
+    document.getElementById('tfaConfirmEnableBtn').addEventListener('click', confirmEnableTwoFactor);
+    document.getElementById('tfaOpenDisableBtn').addEventListener('click', function() {
+      document.getElementById('tfaDisablePane').style.display = 'block';
+      document.getElementById('tfaDisableInput').value = '';
+      document.getElementById('tfaDisableInput').focus();
+    });
+    document.getElementById('tfaCancelDisableBtn').addEventListener('click', function() {
+      document.getElementById('tfaDisablePane').style.display = 'none';
+    });
+    document.getElementById('tfaConfirmDisableBtn').addEventListener('click', confirmDisableTwoFactor);
+  }
+
+  function updateStatusUI(enabled) {
+    tfaEnabledState = !!enabled;
+    const badge = document.getElementById('tfaStatusBadge');
+    const startBtn = document.getElementById('tfaStartSetupBtn');
+    const disBtn = document.getElementById('tfaOpenDisableBtn');
+    if (!badge) return;
+    if (tfaEnabledState) {
+      badge.className = 'tfa-badge tfa-badge-on';
+      badge.textContent = 'Активна • Защищено';
+      startBtn.style.display = 'none';
+      disBtn.style.display = 'inline-flex';
+    } else {
+      badge.className = 'tfa-badge tfa-badge-off';
+      badge.textContent = 'Выключена';
+      startBtn.style.display = 'inline-flex';
+      disBtn.style.display = 'none';
+    }
+  }
+
+  async function refreshProfileTwoFactor(force) {
+    mountProfileCard();
+    const email = detectCurrentEmail();
+    if (!email) return;
+    if (!force && email === lastCheckedEmail) return;
+    lastCheckedEmail = email;
+    try {
+      const r = await origFetch('/api/2fa/status?email=' + encodeURIComponent(email));
+      if (r.ok) {
+        const d = await r.json();
+        updateStatusUI(d.enabled);
+      }
+    } catch (_) {}
+  }
+
+  async function startTwoFactorSetup() {
+    const email = detectCurrentEmail();
+    const msg = document.getElementById('tfaProfileMsg');
+    if (!email) {
+      msg.style.color = '#e11d48';
+      msg.textContent = 'Сначала войдите в аккаунт';
+      return;
+    }
+    msg.style.color = '#06b6d4';
+    msg.textContent = 'Генерация секретного ключа и QR-кода...';
+    try {
+      const r = await origFetch('/api/2fa/setup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      });
+      const d = await r.json();
+      if (!r.ok || d.error) {
+        msg.style.color = '#e11d48';
+        msg.textContent = d.error || 'Ошибка настройки 2FA';
+        return;
+      }
+      msg.textContent = '';
+      document.getElementById('tfaSecretText').textContent = d.secret;
+      document.getElementById('tfaBackupText').textContent = d.backupCode;
+      document.getElementById('tfaEnableInput').value = '';
+      document.getElementById('tfaSetupPane').style.display = 'block';
+
+      const qrBox = document.getElementById('tfaQrBox');
+      qrBox.innerHTML = '';
+      const img = document.createElement('img');
+      img.alt = '2FA QR Code';
+      img.width = 176;
+      img.height = 176;
+      let rendered = false;
+      if (typeof window.QRCode === 'function') {
+        try {
+          const tmp = document.createElement('div');
+          new window.QRCode(tmp, {
+            text: d.otpauthUrl,
+            width: 176,
+            height: 176,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0
+          });
+          const cvs = tmp.querySelector('canvas');
+          if (cvs) {
+            img.src = cvs.toDataURL('image/png');
+            rendered = true;
+          }
+        } catch (_) {}
+      }
+      if (!rendered) {
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=176x176&ecc=M&data=' + encodeURIComponent(d.otpauthUrl);
+      }
+      qrBox.appendChild(img);
+    } catch (e) {
+      msg.style.color = '#e11d48';
+      msg.textContent = 'Ошибка сети: ' + e.message;
+    }
+  }
+
+  async function confirmEnableTwoFactor() {
+    const email = detectCurrentEmail();
+    const code = document.getElementById('tfaEnableInput').value.trim();
+    const msg = document.getElementById('tfaProfileMsg');
+    if (!code) {
+      msg.style.color = '#e11d48';
+      msg.textContent = 'Введите 6-значный код из приложения';
+      return;
+    }
+    msg.style.color = '#06b6d4';
+    msg.textContent = 'Проверка кода...';
+    const r = await origFetch('/api/2fa/enable', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, code: code })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.enabled) {
+      document.getElementById('tfaSetupPane').style.display = 'none';
+      updateStatusUI(true);
+      msg.style.color = '#10b981';
+      msg.textContent = 'Двухфакторная аутентификация включена! При следующем входе потребуется код из приложения.';
+    } else {
+      msg.style.color = '#e11d48';
+      msg.textContent = d.error || 'Неверный код';
+    }
+  }
+
+  async function confirmDisableTwoFactor() {
+    const email = detectCurrentEmail();
+    const code = document.getElementById('tfaDisableInput').value.trim();
+    const msg = document.getElementById('tfaProfileMsg');
+    if (!code) {
+      msg.style.color = '#e11d48';
+      msg.textContent = 'Введите текущий 6-значный код или резервный код';
+      return;
+    }
+    const r = await origFetch('/api/2fa/disable', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, code: code })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.enabled === false) {
+      document.getElementById('tfaDisablePane').style.display = 'none';
+      updateStatusUI(false);
+      msg.style.color = '#d97706';
+      msg.textContent = 'Двухфакторная аутентификация отключена.';
+    } else {
+      msg.style.color = '#e11d48';
+      msg.textContent = d.error || 'Неверный код подтверждения';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    refreshProfileTwoFactor(true);
+    setInterval(function() { refreshProfileTwoFactor(false); }, 1200);
+  });
+})();
+</script>
+<!-- NORDIC ADMIN ACCESS GUARD -->
+<style>
+  #npmFloatBtn,
+  body:not(.nordic-is-admin) #npmOverlay,
+  body:not(.nordic-is-admin) #adminQuickBtn,
+  body:not(.nordic-is-admin) #profAdminJumpBtn,
+  body:not(.nordic-is-admin) #editProdModal,
+  body:not(.nordic-is-admin) #view-admin {
+    display: none !important;
+  }
+  body.nordic-is-admin #npmFloatBtn {
+    display: inline-flex !important;
+  }
+</style>
+<script>
+(function() {
+  const prevFetch = window.fetch.bind(window);
+  let lastCheckedToken = null;
+  let isAdminUser = false;
+
+  function getValidJwt() {
+    try {
+      for (const st of [localStorage, sessionStorage]) {
+        for (let i = 0; i < st.length; i++) {
+          const val = st.getItem(st.key(i)) || '';
+          const m = val.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+          if (m) {
+            const p = JSON.parse(atob(m[0].split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+            if (!p.exp || p.exp * 1000 > Date.now()) {
+              return m[0];
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function applyAdminUiState(admin) {
+    isAdminUser = !!admin;
+    document.body.classList.toggle('nordic-is-admin', isAdminUser);
+    if (!isAdminUser) {
+      const ov = document.getElementById('npmOverlay');
+      if (ov) ov.style.display = 'none';
+      const em = document.getElementById('editProdModal');
+      if (em) em.style.display = 'none';
+    }
+  }
+
+  async function refreshAdminAccess(force) {
+    const token = getValidJwt();
+    if (!token) {
+      lastCheckedToken = '';
+      applyAdminUiState(false);
+      return;
+    }
+    if (!force && token === lastCheckedToken) return;
+    lastCheckedToken = token;
+
+    let adminFlag = false;
+    try {
+      const r = await prevFetch('/api/auth/me', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      if (r.ok) {
+        const u = await r.json().catch(() => ({}));
+        const roleBlob = [
+          u.role,
+          u.roles,
+          u.authorities,
+          u.user && u.user.role,
+          u.user && u.user.roles
+        ].map(x => typeof x === 'string' ? x : JSON.stringify(x || '')).join(' ').toUpperCase();
+        if (roleBlob.indexOf('ADMIN') !== -1) {
+          adminFlag = true;
+        }
+      }
+    } catch (_) {}
+
+    if (!adminFlag) {
+      try {
+        const p = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        const jwtBlob = JSON.stringify([p.role, p.roles, p.authorities]).toUpperCase();
+        if (jwtBlob.indexOf('ADMIN') !== -1) {
+          adminFlag = true;
+        }
+      } catch (_) {}
+    }
+
+    applyAdminUiState(adminFlag);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+
+    const needsAdminToken = url.indexOf('/api/admin/products') !== -1
+      || url.indexOf('/api/media/upload') !== -1
+      || url.indexOf('/api/media/config') !== -1
+      || url.indexOf('/api/admin/upload') !== -1
+      || (url.indexOf('/api/products') !== -1 && url.indexOf('/reviews') === -1 && method !== 'GET');
+
+    if (needsAdminToken) {
+      const tok = getValidJwt();
+      if (tok) {
+        const hdrs = new Headers((init && init.headers) || (typeof input !== 'string' && input && input.headers) || {});
+        if (!hdrs.has('Authorization')) {
+          hdrs.set('Authorization', 'Bearer ' + tok);
+        }
+        init = Object.assign({}, init || {}, { headers: hdrs });
+      }
+    }
+
+    const resp = await prevFetch(input, init);
+    if (url.indexOf('/api/auth/login') !== -1 || url.indexOf('/api/auth/logout') !== -1) {
+      setTimeout(function() { refreshAdminAccess(true); }, 180);
+    }
+    return resp;
+  };
+
+  const origEdit = window.npmEdit;
+  if (typeof origEdit === 'function') {
+    window.npmEdit = function(id) { if (isAdminUser) return origEdit(id); };
+  }
+  const origDelete = window.npmDelete;
+  if (typeof origDelete === 'function') {
+    window.npmDelete = function(id) { if (isAdminUser) return origDelete(id); };
+  }
+
+  document.addEventListener('click', function() {
+    setTimeout(function() { refreshAdminAccess(false); }, 150);
+  }, true);
+  window.addEventListener('storage', function() { refreshAdminAccess(true); });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { refreshAdminAccess(true); });
+  } else {
+    refreshAdminAccess(true);
+  }
+  setInterval(function() { refreshAdminAccess(false); }, 1000);
+})();
+</script>
+<!-- NORDIC PRODUCT CARDS, COLORS & SPECS -->
+<style>
+  /* Информативный блок цветов и характеристик на карточках витрины */
+  .nd-card-meta {
+    margin: 8px 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nd-swatches-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nd-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 2px solid rgba(148, 163, 184, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    padding: 0;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  .nd-swatch:hover { transform: scale(1.16); }
+  .nd-swatch.active {
+    border-color: #22d3ee !important;
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35);
+    transform: scale(1.12);
+  }
+  .nd-swatch-label {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.78;
+    margin-left: 2px;
+  }
+  .nd-card-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .nd-spec-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 8px;
+    line-height: 1.3;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-theme="dark"] .nd-spec-pill {
+    background: rgba(34, 211, 238, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    color: #cbd5e1;
+  }
+  html[data-theme="light"] .nd-spec-pill {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+  }
+
+  /* Блок цветов и таблицы характеристик в модальном окне товара */
+  .nd-modal-colors {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+  html[data-theme="dark"] .nd-modal-colors {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+  }
+  html[data-theme="light"] .nd-modal-colors {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .nd-modal-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 2px solid rgba(148, 163, 184, 0.5);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    padding: 0;
+  }
+  .nd-modal-swatch.active {
+    border-color: #22d3ee !important;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.3);
+    transform: scale(1.1);
+  }
+
+  .nd-modal-specs {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .nd-modal-specs h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nd-specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+  @media (max-width: 640px) { .nd-specs-grid { grid-template-columns: 1fr; } }
+  .nd-spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+  html[data-theme="dark"] .nd-spec-row {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  html[data-theme="light"] .nd-spec-row {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .nd-spec-k { opacity: 0.72; font-weight: 500; }
+  .nd-spec-v { font-weight: 700; text-align: right; }
+
+  /* Редактор цветов и характеристик в админке */
+  .npm-meta-section {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 13px;
+  }
+  html[data-theme="dark"] .npm-meta-section {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+  }
+  html[data-theme="light"] .npm-meta-section {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+  }
+  .npm-color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 6px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+  }
+  .npm-color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    display: inline-block;
+  }
+  .npm-preset-btn {
+    padding: 4px 9px;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: transparent;
+    color: inherit;
+  }
+  .npm-spec-edit-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr auto;
+    gap: 8px;
+    margin-bottom: 7px;
+    align-items: center;
+  }
+</style>
+
+<script>
+(function() {
+  const prevFetch = window.fetch.bind(window);
+  let metaMap = {};
+  let catalogProducts = [];
+  let activeModalProductId = null;
+
+  let adminColors = [];
+  let adminSpecs = [];
+
+  const COLOR_PRESETS = [
+    { name: 'Чёрный', hex: '#18181b' },
+    { name: 'Титановый', hex: '#8e8e93' },
+    { name: 'Серебристый', hex: '#e2e8f0' },
+    { name: 'Синий', hex: '#1d4ed8' },
+    { name: 'Белый', hex: '#ffffff' },
+    { name: 'Золотой', hex: '#d4af37' }
+  ];
+
+  function getValidJwt() {
+    try {
+      for (const st of [localStorage, sessionStorage]) {
+        for (let i = 0; i < st.length; i++) {
+          const val = st.getItem(st.key(i)) || '';
+          const m = val.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+          if (m) {
+            const p = JSON.parse(atob(m[0].split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+            if (!p.exp || p.exp * 1000 > Date.now()) return m[0];
+          }
+        }
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  async function loadMetaAndProducts() {
+    try {
+      const [mr, pr] = await Promise.all([
+        prevFetch('/api/product-meta?_t=' + Date.now()),
+        prevFetch('/api/products?_t=' + Date.now())
+      ]);
+      if (mr.ok) metaMap = await mr.json();
+      if (pr.ok) {
+        const pd = await pr.json();
+        catalogProducts = Array.isArray(pd) ? pd : (pd.content || pd.items || []);
+      }
+      enhanceCatalogCards();
+    } catch (_) {}
+  }
+
+  function resolveProductIdFromElement(el) {
+    if (!el) return null;
+    if (el.dataset && el.dataset.productId) return el.dataset.productId;
+    const html = el.innerHTML || '';
+    const m = html.match(/(?:openProduct|showProduct|viewProduct|addToCart|toggleWish|addToCompare)\s*\(\s*(\d+)/);
+    if (m) return m[1];
+    const txt = (el.textContent || '').toLowerCase();
+    for (let i = 0; i < catalogProducts.length; i++) {
+      const p = catalogProducts[i];
+      const name = (p.name || p.title || '').trim().toLowerCase();
+      if (name && name.length > 3 && txt.indexOf(name) !== -1) {
+        return String(p.id);
+      }
+    }
+    return null;
+  }
+
+  function enhanceCatalogCards() {
+    const grid = document.getElementById('catalogGrid');
+    if (!grid) return;
+    Array.from(grid.children).forEach(function(card) {
+      const pid = resolveProductIdFromElement(card);
+      if (!pid) return;
+      const meta = metaMap[pid];
+      const old = card.querySelector('.nd-card-meta');
+      if (old) old.remove();
+      if (!meta) return;
+      const colors = Array.isArray(meta.colors) ? meta.colors : [];
+      const specs = Array.isArray(meta.specs) ? meta.specs : [];
+      if (!colors.length && !specs.length) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'nd-card-meta';
+
+      if (colors.length) {
+        const row = document.createElement('div');
+        row.className = 'nd-swatches-row';
+        const lbl = document.createElement('span');
+        lbl.className = 'nd-swatch-label';
+        lbl.textContent = colors[0].name || '';
+
+        colors.forEach(function(c, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nd-swatch' + (idx === 0 ? ' active' : '');
+          btn.style.backgroundColor = c.hex || '#334155';
+          btn.title = c.name || '';
+          btn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            row.querySelectorAll('.nd-swatch').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            lbl.textContent = c.name || '';
+          });
+          row.appendChild(btn);
+        });
+        row.appendChild(lbl);
+        wrap.appendChild(row);
+      }
+
+      if (specs.length) {
+        const spBox = document.createElement('div');
+        spBox.className = 'nd-card-specs';
+        specs.slice(0, 3).forEach(function(s) {
+          const pill = document.createElement('span');
+          pill.className = 'nd-spec-pill';
+          pill.textContent = (s.key ? s.key + ': ' : '') + (s.value || '');
+          spBox.appendChild(pill);
+        });
+        wrap.appendChild(spBox);
+      }
+
+      const actions = card.querySelector('button');
+      if (actions && actions.parentElement && actions.parentElement !== card) {
+        actions.parentElement.insertAdjacentElement('beforebegin', wrap);
+      } else {
+        card.appendChild(wrap);
+      }
+    });
+  }
+
+  function enhanceProductModal() {
+    const body = document.getElementById('productModalBody');
+    if (!body || !body.innerHTML.trim()) return;
+    const pid = activeModalProductId || resolveProductIdFromElement(body);
+    if (!pid) return;
+    const meta = metaMap[pid];
+    if (!meta) return;
+
+    const colors = Array.isArray(meta.colors) ? meta.colors : [];
+    const specs = Array.isArray(meta.specs) ? meta.specs : [];
+
+    if (colors.length && !body.querySelector('.nd-modal-colors')) {
+      const cBox = document.createElement('div');
+      cBox.className = 'nd-modal-colors';
+      cBox.innerHTML = '<div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">Цвет: <span class="nd-sel-color-name" style="color:#22d3ee;">' + (colors[0].name || '') + '</span></div>';
+      const row = document.createElement('div');
+      row.className = 'nd-swatches-row';
+      colors.forEach(function(c, idx) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'nd-modal-swatch' + (idx === 0 ? ' active' : '');
+        b.style.backgroundColor = c.hex || '#334155';
+        b.title = c.name || '';
+        b.addEventListener('click', function() {
+          row.querySelectorAll('.nd-modal-swatch').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          cBox.querySelector('.nd-sel-color-name').textContent = c.name || '';
+        });
+        row.appendChild(b);
+      });
+      cBox.appendChild(row);
+      const firstH = body.querySelector('h2, h3');
+      if (firstH) firstH.insertAdjacentElement('afterend', cBox);
+      else body.prepend(cBox);
+    }
+
+    if (specs.length && !body.querySelector('.nd-modal-specs')) {
+      const sBox = document.createElement('div');
+      sBox.className = 'nd-modal-specs';
+      let rowsHtml = specs.map(function(s) {
+        return '<div class="nd-spec-row"><span class="nd-spec-k">' + esc(s.key) + '</span><span class="nd-spec-v">' + esc(s.value) + '</span></div>';
+      }).join('');
+      sBox.innerHTML = '<h4>Характеристики товара</h4><div class="nd-specs-grid">' + rowsHtml + '</div>';
+      body.appendChild(sBox);
+    }
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* --- Редактор цветов и характеристик в админке (#npmFormBox) --- */
+  function mountAdminMetaEditor() {
+    const descField = document.getElementById('npmProdDesc');
+    if (!descField || document.getElementById('npmMetaEditorWrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'npmMetaEditorWrap';
+    wrap.innerHTML = `
+      <div class="npm-meta-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+          <strong style="font-size:12.5px;">Цвета товара</strong>
+          <div id="npmColorPresets" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+          <input id="npmColorHex" type="color" value="#18181b" style="width:42px;height:36px;padding:2px;cursor:pointer;">
+          <input id="npmColorName" placeholder="Название цвета (например: Титан)" style="flex:1;min-width:160px;padding:8px 10px;font-size:13px;">
+          <button type="button" class="npm-btn" id="npmAddColorBtn">+ Добавить цвет</button>
+        </div>
+        <div id="npmColorsList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+
+      <div class="npm-meta-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:12.5px;">Характеристики товара (отображаются снизу)</strong>
+          <button type="button" class="npm-btn" id="npmAddSpecBtn">+ Добавить характеристику</button>
+        </div>
+        <div id="npmSpecsList"></div>
+      </div>
+    `;
+
+    descField.parentElement.insertAdjacentElement('afterend', wrap);
+
+    const presetsBox = document.getElementById('npmColorPresets');
+    COLOR_PRESETS.forEach(function(pr) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'npm-preset-btn';
+      b.innerHTML = '<span class="npm-color-dot" style="background:' + pr.hex + ';"></span>' + pr.name;
+      b.addEventListener('click', function() {
+        if (!adminColors.some(c => c.name.toLowerCase() === pr.name.toLowerCase())) {
+          adminColors.push({ name: pr.name, hex: pr.hex });
+          renderAdminColors();
+        }
+      });
+      presetsBox.appendChild(b);
+    });
+
+    document.getElementById('npmAddColorBtn').addEventListener('click', function() {
+      const hex = document.getElementById('npmColorHex').value || '#18181b';
+      const name = document.getElementById('npmColorName').value.trim();
+      if (!name) return;
+      adminColors.push({ name: name, hex: hex });
+      document.getElementById('npmColorName').value = '';
+      renderAdminColors();
+    });
+
+    document.getElementById('npmAddSpecBtn').addEventListener('click', function() {
+      adminSpecs.push({ key: '', value: '' });
+      renderAdminSpecs();
+    });
+  }
+
+  function renderAdminColors() {
+    const box = document.getElementById('npmColorsList');
+    if (!box) return;
+    box.innerHTML = adminColors.length ? adminColors.map(function(c, i) {
+      return '<span class="npm-color-chip"><span class="npm-color-dot" style="background:' + esc(c.hex) + ';"></span>'
+        + esc(c.name)
+        + ' <button type="button" data-cidx="' + i + '" style="border:none;background:none;color:#fb7185;cursor:pointer;font-weight:800;padding:0 2px;">×</button></span>';
+    }).join('') : '<span style="font-size:12px;opacity:0.65;">Цвета не добавлены</span>';
+
+    box.querySelectorAll('button[data-cidx]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        adminColors.splice(Number(btn.dataset.cidx), 1);
+        renderAdminColors();
+      });
+    });
+  }
+
+  function renderAdminSpecs() {
+    const box = document.getElementById('npmSpecsList');
+    if (!box) return;
+    if (!adminSpecs.length) {
+      box.innerHTML = '<div style="font-size:12px;opacity:0.65;">Нажмите «+ Добавить характеристику» (например: Процессор — Apple M4, Память — 16 ГБ)</div>';
+      return;
+    }
+    box.innerHTML = adminSpecs.map(function(s, i) {
+      return '<div class="npm-spec-edit-row">'
+        + '<input class="npm-spec-k" data-sidx="' + i + '" placeholder="Параметр (напр. Экран)" value="' + esc(s.key) + '" style="padding:7px 10px;font-size:12.5px;">'
+        + '<input class="npm-spec-v" data-sidx="' + i + '" placeholder="Значение (напр. 14.2 OLED 120Hz)" value="' + esc(s.value) + '" style="padding:7px 10px;font-size:12.5px;">'
+        + '<button type="button" class="npm-btn npm-btn-danger npm-spec-del" data-sidx="' + i + '" style="padding:6px 10px;">×</button>'
+        + '</div>';
+    }).join('');
+
+    box.querySelectorAll('.npm-spec-k').forEach(function(inp) {
+      inp.addEventListener('input', function() { adminSpecs[Number(inp.dataset.sidx)].key = inp.value; });
+    });
+    box.querySelectorAll('.npm-spec-v').forEach(function(inp) {
+      inp.addEventListener('input', function() { adminSpecs[Number(inp.dataset.sidx)].value = inp.value; });
+    });
+    box.querySelectorAll('.npm-spec-del').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        adminSpecs.splice(Number(btn.dataset.sidx), 1);
+        renderAdminSpecs();
+      });
+    });
+  }
+
+  function loadProductMetaIntoForm(pid) {
+    mountAdminMetaEditor();
+    const m = pid ? metaMap[String(pid)] : null;
+    adminColors = m && Array.isArray(m.colors) ? JSON.parse(JSON.stringify(m.colors)) : [];
+    adminSpecs = m && Array.isArray(m.specs) ? JSON.parse(JSON.stringify(m.specs)) : [];
+    renderAdminColors();
+    renderAdminSpecs();
+  }
+
+  // Перехват сохранения товара в админке -> сохраняем цвета и характеристики в PostgreSQL
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+
+    const prodDetailMatch = url.match(/\/api\/products\/(\d+)/);
+    if (method === 'GET' && prodDetailMatch && url.indexOf('/reviews') === -1) {
+      activeModalProductId = prodDetailMatch[1];
+    }
+
+    const resp = await prevFetch(input, init);
+
+    if (resp.ok && (method === 'POST' || method === 'PUT') && url.indexOf('/api/admin/products') !== -1) {
+      try {
+        const saved = await resp.clone().json();
+        const savedId = saved && saved.id ? saved.id : null;
+        if (savedId) {
+          const cleanSpecs = adminSpecs.filter(s => (s.key && s.key.trim()) || (s.value && s.value.trim()));
+          const tok = getValidJwt();
+          const hdrs = { 'Content-Type': 'application/json' };
+          if (tok) hdrs['Authorization'] = 'Bearer ' + tok;
+          const mr = await prevFetch('/api/product-meta/' + savedId, {
+            method: 'PUT',
+            headers: hdrs,
+            body: JSON.stringify({ colors: adminColors, specs: cleanSpecs })
+          });
+          if (mr.ok) {
+            metaMap[String(savedId)] = { colors: adminColors.slice(), specs: cleanSpecs.slice() };
+            enhanceCatalogCards();
+          }
+        }
+      } catch (_) {}
+    }
+    return resp;
+  };
+
+  // Хук на кнопки админки
+  const origNpmEdit = window.npmEdit;
+  if (typeof origNpmEdit === 'function') {
+    window.npmEdit = function(id) {
+      const r = origNpmEdit(id);
+      loadProductMetaIntoForm(id);
+      return r;
+    };
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#npmAddBtn')) {
+      setTimeout(function() { loadProductMetaIntoForm(null); }, 30);
+    }
+  });
+
+  function initObservers() {
+    mountAdminMetaEditor();
+    loadMetaAndProducts();
+
+    const grid = document.getElementById('catalogGrid');
+    if (grid) {
+      new MutationObserver(function() {
+        setTimeout(enhanceCatalogCards, 40);
+      }).observe(grid, { childList: true });
+    }
+    const modalBody = document.getElementById('productModalBody');
+    if (modalBody) {
+      new MutationObserver(function() {
+        setTimeout(enhanceProductModal, 40);
+      }).observe(modalBody, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initObservers);
+  else initObservers();
+})();
+</script>
 </body>
 </html>

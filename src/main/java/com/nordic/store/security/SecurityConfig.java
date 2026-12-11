@@ -64,8 +64,9 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**").permitAll()
-                .requestMatchers("/uploads/**").permitAll()
+        .requestMatchers("/api/product-meta/**").permitAll()
+        .requestMatchers("/api/2fa/**").permitAll()
+        .requestMatchers("/api/admin/products/**", "/api/media/**", "/uploads/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/", "/index.html", "/favicon.ico", "/assets/**", "/error").permitAll()
                 .requestMatchers("/api/auth/login", "/api/auth/register", "/api/ai/**").permitAll()
@@ -75,6 +76,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/api/categories/**", "/api/products/**").hasRole("ADMIN")
                 .requestMatchers("/api/promocodes", "/api/promocodes/*").hasRole("ADMIN")
                 .requestMatchers("/api/orders/all", "/api/orders/stats", "/api/orders/*/status", "/api/telegram/**").hasRole("ADMIN")
+
                 .anyRequest().authenticated()
             )
             .authenticationProvider(authenticationProvider())

@@ -15,3 +15,10 @@ target/
 # Local configuration
 application-local.properties
 .DS_Store
+src/main/resources/static/index.html.bak
+uploads/
+src/main/resources/static/index.html.bak
+src/main/resources/application.properties.local
+src_backup_*/
+*.bak
+uploads/

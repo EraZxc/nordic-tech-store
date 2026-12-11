@@ -683,6 +683,111 @@
   }
 </style>
 
+<!-- NORDIC FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nd-bg: #f6f8fa;
+    --nd-surface: #ffffff;
+    --nd-ink: #0f172a;
+    --nd-muted: #64748b;
+    --nd-accent: #0f4c5c;
+    --nd-accent-hover: #0b3946;
+    --nd-accent-soft: #eef6f8;
+    --nd-border: rgba(15, 23, 42, 0.08);
+    --nd-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --nd-shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+    --nd-shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.16);
+  }
+
+  html, body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    background-color: var(--nd-bg) !important;
+    color: var(--nd-ink);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  /* Стеклянная шапка навигации */
+  header, nav, .navbar, .topbar {
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border-bottom: 1px solid var(--nd-border) !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  /* Поля ввода и селекты */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea {
+    font-family: inherit !important;
+    border-radius: 11px !important;
+    border: 1px solid #cbd5e1 !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus, select:focus, textarea:focus {
+    outline: none !important;
+    border-color: var(--nd-accent) !important;
+    box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12) !important;
+  }
+
+  /* Современные кнопки */
+  button, .btn {
+    font-family: inherit !important;
+    border-radius: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+  }
+  button:active:not(:disabled), .btn:active:not(:disabled) {
+    transform: scale(0.98) !important;
+  }
+
+  /* Карточки товаров */
+  .product-card, .card, [class*="product-item"], [class*="productCard"] {
+    background: var(--nd-surface) !important;
+    border: 1px solid var(--nd-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--nd-shadow-sm) !important;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+    overflow: hidden;
+  }
+  .product-card:hover, .card:hover, [class*="product-item"]:hover, [class*="productCard"]:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: var(--nd-shadow-md) !important;
+    border-color: rgba(15, 76, 92, 0.22) !important;
+  }
+  .product-card img, [class*="productCard"] img {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .product-card:hover img, [class*="productCard"]:hover img {
+    transform: scale(1.035);
+  }
+
+  /* Цены с ровными табличными цифрами */
+  [class*="price"], .price {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* Единый стиль векторных SVG-иконок */
+  .nd-ico {
+    display: inline-block;
+    width: 1.08em;
+    height: 1.08em;
+    vertical-align: -0.17em;
+    flex-shrink: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Аккуратный скроллбар */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+</style>
 </head>
 <body>
 
@@ -2238,5 +2343,1446 @@
 })();
 </script>
 
+<!-- NORDIC PAYMENT GUARD -->
+<script>
+(function() {
+  function findJwt(storage) {
+    try {
+      for (let i = 0; i < storage.length; i++) {
+        const val = storage.getItem(storage.key(i)) || '';
+        const m = val.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+        if (m) return m[0];
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  const origFetch = window.fetch;
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const isPayOrOrder = /\/api\/(payment|payments|orders|kaspi)/i.test(url);
+
+    if (isPayOrOrder) {
+      init = Object.assign({}, init);
+      const headers = new Headers(init.headers || (typeof input !== 'string' && input.headers) || {});
+      const jwt = findJwt(localStorage) || findJwt(sessionStorage);
+      if (jwt && !headers.has('Authorization')) {
+        headers.set('Authorization', 'Bearer ' + jwt);
+      }
+      init.headers = headers;
+    }
+
+    const response = await origFetch.call(this, input, init);
+
+    if (isPayOrOrder && !response.ok) {
+      const clone = response.clone();
+      const raw = await clone.text().catch(() => '');
+      let msg = raw;
+      try {
+        const j = JSON.parse(raw);
+        msg = j.message || j.error || raw;
+      } catch (_) {}
+      console.error('Ошибка оплаты:', response.status, url, raw);
+      if (response.status === 401 || response.status === 403) {
+        alert('Сессия истекла или нет доступа (HTTP ' + response.status + '). Нажмите «Выйти» и войдите заново (admin@store.com / admin123 или свой аккаунт).');
+      } else {
+        alert('Ошибка при оплате (HTTP ' + response.status + '): ' + (msg || 'проверьте заполнение полей заказа'));
+      }
+    }
+    return response;
+  };
+})();
+</script>
+<!-- NORDIC PAY CLICK DEBUG -->
+<script>
+(function() {
+  window.addEventListener('error', function(e) {
+    if (e && e.message && /pay|order|kaspi|modal|null|undefined/i.test(e.message)) {
+      alert('JS ошибка на странице: ' + e.message + ' (строка ' + e.lineno + ')');
+    }
+  });
+  const origOpen = XMLHttpRequest.prototype.open;
+  const origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function(method, url) {
+    this._reqUrl = url;
+    return origOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function() {
+    this.addEventListener('load', function() {
+      if (this.status >= 400 && /payment|orders|kaspi/i.test(this._reqUrl || '')) {
+        alert('Ошибка запроса оплаты (' + this.status + '): ' + (this.responseText || this._reqUrl));
+      }
+    });
+    return origSend.apply(this, arguments);
+  };
+})();
+</script>
+<!-- NORDIC TEST PAY & ADMIN STATUS FIX -->
+<div id="testPayModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:18px;max-width:460px;width:100%;padding:24px;box-shadow:0 24px 48px rgba(15,23,42,.28);font-family:inherit;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">Тестовый платёжный шлюз</span>
+      <button type="button" onclick="closeTestPayModal()" style="background:none;border:none;color:#64748b;font-size:24px;line-height:1;cursor:pointer;">&times;</button>
+    </div>
+    <h3 style="margin:6px 0 4px;font-size:20px;font-weight:800;">Оплата заказа <span id="tpOrderTitle" style="color:#0f4c5c;"></span></h3>
+    <p id="tpOrderAmount" style="margin:0 0 16px;font-size:14px;color:#475569;">Выберите удобный способ тестовой оплаты</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
+      <button type="button" id="tpTabCard" onclick="selectTestPayMethod('CARD')"
+              style="padding:10px 8px;border-radius:10px;border:2px solid #0f4c5c;background:#f0fdfa;color:#0f4c5c;font-size:12px;font-weight:700;cursor:pointer;">
+        💳 Карта
+      </button>
+      <button type="button" id="tpTabKaspi" onclick="selectTestPayMethod('KASPI')"
+              style="padding:10px 8px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;cursor:pointer;">
+        📱 Kaspi.kz
+      </button>
+      <button type="button" id="tpTabApple" onclick="selectTestPayMethod('APPLE_PAY')"
+              style="padding:10px 8px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;cursor:pointer;">
+        🍏 Apple Pay
+      </button>
+    </div>
+
+    <!-- Блок банковской карты -->
+    <div id="tpCardFields" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+      <div>
+        <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">НОМЕР ТЕСТОВОЙ КАРТЫ (VISA / MASTERCARD)</label>
+        <input type="text" id="tpCardNum" value="4400 4301 0000 4242" maxlength="19"
+               style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;font-weight:600;letter-spacing:.04em;" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">СРОК ДЕЙСТВИЯ</label>
+          <input type="text" id="tpCardExp" value="12/28" maxlength="5"
+                 style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">CVV / CVC</label>
+          <input type="password" id="tpCardCvv" value="777" maxlength="4"
+                 style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;">ДЕРЖАТЕЛЬ КАРТЫ</label>
+        <input type="text" id="tpCardHolder" value="ERASYL KOZMET"
+               style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;text-transform:uppercase;" />
+      </div>
+    </div>
+
+    <!-- Блок Kaspi / Apple Pay -->
+    <div id="tpAltInfo" style="display:none;padding:16px;margin-bottom:16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;">
+      <div id="tpAltTitle" style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px;">Мгновенная оплата через Kaspi.kz</div>
+      <div id="tpAltDesc" style="font-size:13px;color:#475569;">Тестовое подтверждение списания без комиссии с моментальным чеком в Telegram.</div>
+    </div>
+
+    <div id="tpResultBox" style="display:none;padding:12px;margin-bottom:14px;border-radius:10px;font-size:13px;font-weight:600;"></div>
+
+    <button type="button" id="tpSubmitBtn" onclick="submitTestPayment()"
+            style="width:100%;padding:13px;border:none;border-radius:11px;background:#0f4c5c;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">
+      Подтвердить тестовую оплату
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  let activePayOrder = { orderId: null, orderNumber: '', amountText: '' };
+  let activePayMethod = 'CARD';
+  let cachedOrdersByNum = {};
+
+  const STATUS_LABELS_RU = {
+    'NEW': 'Новый',
+    'CREATED': 'Новый',
+    'PENDING': 'Ожидает обработки',
+    'CONFIRMED': 'Подтверждён',
+    'PAID': 'Оплачен',
+    'PROCESSING': 'В обработке',
+    'SHIPPED': 'В доставке',
+    'DELIVERED': 'Доставлен',
+    'CANCELLED': 'Отменён',
+    'CANCELED': 'Отменён'
+  };
+
+  window.__nordicLiveJwt = window.__nordicLiveJwt || '';
+
+  function isJwtExpired(token) {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return payload.exp && (payload.exp * 1000 < Date.now());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getJwt() {
+    if (window.__nordicLiveJwt && !isJwtExpired(window.__nordicLiveJwt)) {
+      return window.__nordicLiveJwt;
+    }
+    const foundTokens = [];
+    try {
+      for (const store of [localStorage, sessionStorage]) {
+        for (let i = 0; i < store.length; i++) {
+          const v = store.getItem(store.key(i)) || '';
+          const m = v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+          if (m) foundTokens.push(m[0]);
+        }
+      }
+    } catch (_) {}
+    const valid = foundTokens.find(t => !isJwtExpired(t));
+    return valid || foundTokens[0] || '';
+  }
+
+  window.openTestPayModal = function(orderInfo) {
+    activePayOrder = orderInfo || { orderId: null, orderNumber: '', amountText: '' };
+    document.getElementById('tpOrderTitle').textContent = activePayOrder.orderNumber ? ('#' + activePayOrder.orderNumber) : '';
+    document.getElementById('tpOrderAmount').textContent = activePayOrder.amountText
+      ? ('Сумма к оплате: ' + activePayOrder.amountText)
+      : 'Выберите способ тестовой оплаты';
+    const resBox = document.getElementById('tpResultBox');
+    resBox.style.display = 'none';
+    resBox.textContent = '';
+    const btn = document.getElementById('tpSubmitBtn');
+    btn.disabled = false;
+    btn.textContent = 'Подтвердить тестовую оплату';
+    selectTestPayMethod('CARD');
+    document.getElementById('testPayModal').style.display = 'flex';
+  };
+
+  window.closeTestPayModal = function() {
+    document.getElementById('testPayModal').style.display = 'none';
+  };
+
+  window.selectTestPayMethod = function(method) {
+    activePayMethod = method;
+    const tabs = {
+      'CARD': document.getElementById('tpTabCard'),
+      'KASPI': document.getElementById('tpTabKaspi'),
+      'APPLE_PAY': document.getElementById('tpTabApple')
+    };
+    Object.entries(tabs).forEach(([k, el]) => {
+      if (!el) return;
+      const active = k === method;
+      el.style.border = active ? '2px solid #0f4c5c' : '1px solid #cbd5e1';
+      el.style.background = active ? '#f0fdfa' : '#f8fafc';
+      el.style.color = active ? '#0f4c5c' : '#334155';
+    });
+
+    document.getElementById('tpCardFields').style.display = method === 'CARD' ? 'flex' : 'none';
+    const altBox = document.getElementById('tpAltInfo');
+    altBox.style.display = method === 'CARD' ? 'none' : 'block';
+    if (method === 'KASPI') {
+      document.getElementById('tpAltTitle').textContent = 'Тестовая оплата через Kaspi.kz';
+      document.getElementById('tpAltDesc').textContent = 'Симуляция оплаты по Kaspi QR с мгновенным чеком в Telegram.';
+    } else if (method === 'APPLE_PAY') {
+      document.getElementById('tpAltTitle').textContent = 'Тестовая оплата через Apple Pay / Google Pay';
+      document.getElementById('tpAltDesc').textContent = 'Быстрое подтверждение платежа в одно касание.';
+    }
+  };
+
+  window.submitTestPayment = async function() {
+    const btn = document.getElementById('tpSubmitBtn');
+    const resBox = document.getElementById('tpResultBox');
+    btn.disabled = true;
+    btn.textContent = 'Обработка тестового платежа...';
+
+    let paymentMethod = 'Банковская карта';
+    let cardLast4 = '';
+    if (activePayMethod === 'CARD') {
+      const digits = (document.getElementById('tpCardNum').value || '').replace(/\D/g, '');
+      cardLast4 = digits.slice(-4) || '4242';
+      paymentMethod = digits.startsWith('5') ? 'Mastercard' : 'Visa';
+    } else if (activePayMethod === 'KASPI') {
+      paymentMethod = 'Kaspi.kz';
+    } else if (activePayMethod === 'APPLE_PAY') {
+      paymentMethod = 'Apple Pay';
+    }
+
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      const jwt = getJwt();
+      if (jwt) headers['Authorization'] = 'Bearer ' + jwt;
+
+      const res = await fetch('/api/test-payment/pay', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          orderId: activePayOrder.orderId,
+          orderNumber: activePayOrder.orderNumber,
+          paymentMethod,
+          cardLast4
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        resBox.style.display = 'block';
+        resBox.style.background = '#dcfce7';
+        resBox.style.color = '#166534';
+        resBox.textContent = 'Оплата прошла успешно! Чек #' + (data.transactionId || '') + ' отправлен в Telegram.';
+        setTimeout(() => {
+          closeTestPayModal();
+          // Обновляем список заказов на странице без перезагрузки, если есть функция, либо перезагружаем
+          if (typeof loadMyOrders === 'function') loadMyOrders();
+          else if (typeof loadOrders === 'function') loadOrders();
+          else location.reload();
+        }, 1100);
+      } else {
+        resBox.style.display = 'block';
+        resBox.style.background = '#fee2e2';
+        resBox.style.color = '#991b1b';
+        resBox.textContent = data.message || ('Ошибка оплаты: HTTP ' + res.status);
+        btn.disabled = false;
+        btn.textContent = 'Повторить оплату';
+      }
+    } catch (e) {
+      resBox.style.display = 'block';
+      resBox.style.background = '#fee2e2';
+      resBox.style.color = '#991b1b';
+      resBox.textContent = 'Ошибка соединения с сервером';
+      btn.disabled = false;
+      btn.textContent = 'Повторить оплату';
+    }
+  };
+
+  // Перехватываем клики по кнопке "Оплатить заказ" в профиле / карточке заказа
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, a');
+    if (!btn) return;
+    const text = (btn.textContent || '').trim();
+    if (/^Оплатить заказ$/i.test(text) || /^Оплатить$/i.test(text)) {
+      // Ищем номер заказа (ORD-...) и сумму рядом с кнопкой
+      let card = btn.parentElement;
+      let orderNumber = '';
+      let amountText = '';
+      while (card && card !== document.body) {
+        const txt = card.textContent || '';
+        const ordMatch = txt.match(/ORD-[A-Z0-9-]+/i);
+        if (ordMatch) {
+          orderNumber = ordMatch[0];
+          const amtMatch = txt.match(/[\d\s\u00A0]+₸/);
+          if (amtMatch) amountText = amtMatch[0].trim();
+          break;
+        }
+        card = card.parentElement;
+      }
+      if (orderNumber) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const found = cachedOrdersByNum[orderNumber] || {};
+        openTestPayModal({
+          orderId: found.id || null,
+          orderNumber: orderNumber,
+          amountText: amountText
+        });
+      }
+    }
+  }, true);
+
+  // Перехватываем ответы /api/orders, чтобы знать точные статусы и синхронизировать админку
+  const origFetch = window.fetch;
+  window.fetch = async function(input, init) {
+    const res = await origFetch.apply(this, arguments);
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (res.ok && url.includes('/api/orders')) {
+      res.clone().json().then(data => {
+        const list = Array.isArray(data) ? data : (data && Array.isArray(data.content) ? data.content : []);
+        list.forEach(o => {
+          if (o && o.orderNumber) {
+            cachedOrdersByNum[o.orderNumber] = o;
+          }
+        });
+        setTimeout(syncAdminOrderStatuses, 80);
+      }).catch(() => {});
+    }
+    return res;
+  };
+
+  // Исправляем отображение и выбор статусов заказов в админ-панели
+  function syncAdminOrderStatuses() {
+    // 1. Синхронизируем выпадающие списки статусов в админке с реальным статусом заказа из БД
+    document.querySelectorAll('select').forEach(sel => {
+      const opts = Array.from(sel.options);
+      const isOrderStatusSelect = opts.some(o =>
+        /^(NEW|PENDING|CONFIRMED|PROCESSING|SHIPPED|DELIVERED|CANCELLED)$/i.test((o.value || '').trim())
+      );
+      if (!isOrderStatusSelect) return;
+
+      // Локализуем подписи опций в селекте, если они на английском
+      opts.forEach(o => {
+        const code = (o.value || '').trim().toUpperCase();
+        if (STATUS_LABELS_RU[code] && /^[A-Z_]+$/.test((o.textContent || '').trim())) {
+          o.textContent = STATUS_LABELS_RU[code];
+        }
+      });
+
+      // Находим номер заказа в той же строке таблицы или карточке админки
+      let row = sel.parentElement;
+      let ordNum = '';
+      while (row && row !== document.body) {
+        const m = (row.textContent || '').match(/ORD-[A-Z0-9-]+/i);
+        if (m) { ordNum = m[0]; break; }
+        row = row.parentElement;
+      }
+      if (ordNum && cachedOrdersByNum[ordNum] && !sel.dataset.userChanged) {
+        const realStatus = String(cachedOrdersByNum[ordNum].status || '').trim().toUpperCase();
+        const matchingOpt = opts.find(o => (o.value || '').trim().toUpperCase() === realStatus);
+        if (matchingOpt && sel.value !== matchingOpt.value) {
+          sel.value = matchingOpt.value;
+        }
+      }
+
+      if (!sel.dataset.boundSync) {
+        sel.dataset.boundSync = '1';
+        sel.addEventListener('change', () => {
+          sel.dataset.userChanged = '1';
+          if (ordNum && cachedOrdersByNum[ordNum]) {
+            cachedOrdersByNum[ordNum].status = sel.value;
+          }
+        });
+      }
+    });
+
+    // 2. Переводим текстовые бейджи с сырыми кодами статусов (NEW, PROCESSING и т.д.)
+    document.querySelectorAll('span, td, div, p, strong').forEach(el => {
+      if (el.children.length > 0) return;
+      const raw = (el.textContent || '').trim();
+      const upper = raw.toUpperCase();
+      if (STATUS_LABELS_RU[upper] && raw === upper) {
+        el.textContent = STATUS_LABELS_RU[upper];
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setInterval(syncAdminOrderStatuses, 900);
+  });
+})();
+</script>
+<!-- NORDIC NATIVE 2GIS EMBED -->
+<script>
+(function() {
+  const EMBEDDED_KEY = 'f7c1497e-16b7-4d5e-a071-2964267840de';
+  const BRANCHES = [
+    { name: 'NORDIC TECH • Esentai Mall', addr: 'г. Алматы, пр. Аль-Фараби, 77/7', match: /Esentai|Аль-Фараби/i, lngLat: [76.9286, 43.2187] },
+    { name: 'NORDIC TECH • Dostyk Plaza', addr: 'г. Алматы, мкр. Самал-2, 111', match: /Dostyk|Самал/i, lngLat: [76.9567, 43.2336] },
+    { name: 'NORDIC TECH • Абая / Розыбакиева', addr: 'г. Алматы, ул. Розыбакиева, 247', match: /Абая|Розыбакиева/i, lngLat: [76.8925, 43.2367] }
+  ];
+
+  let activeKey = '';
+  let mapglMap = null;
+  let mapglMarker = null;
+  let dg2Map = null;
+  let dg2Marker = null;
+  let renderedBranchSig = '';
+  let isRendering = false;
+
+  function getJwt() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const v = localStorage.getItem(localStorage.key(i)) || '';
+        const m = v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+        if (m) return m[0];
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function findRightPanel() {
+    const openBtn = Array.from(document.querySelectorAll('a, button'))
+      .find(el => /Открыть в 2GIS/i.test(el.textContent || ''));
+    if (!openBtn) return null;
+    let box = openBtn.parentElement;
+    while (box && box !== document.body) {
+      if (/2GIS\s*•\s*АЛМАТЫ|43\.\d+,\s*76\.\d+/i.test(box.textContent || '')) {
+        return { panel: box, actionRow: openBtn.parentElement };
+      }
+      box = box.parentElement;
+    }
+    return { panel: openBtn.parentElement.parentElement, actionRow: openBtn.parentElement };
+  }
+
+  function detectBranch(panelText) {
+    const m = (panelText || '').match(/(43\.\d+)\s*,\s*(76\.\d+)/);
+    const matched = BRANCHES.find(b => b.match.test(panelText || '')) || BRANCHES[0];
+    if (m) {
+      return {
+        name: matched.name,
+        addr: matched.addr,
+        lngLat: [parseFloat(m[2]), parseFloat(m[1])]
+      };
+    }
+    return matched;
+  }
+
+  function loadExternalScript(src, isReady) {
+    return new Promise((resolve, reject) => {
+      if (isReady()) return resolve();
+      let existing = Array.from(document.scripts).find(s => s.src === src);
+      if (existing) {
+        existing.addEventListener('load', () => resolve());
+        existing.addEventListener('error', reject);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('Load failed: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  function moveCamera(branch) {
+    if (mapglMap) {
+      mapglMap.setCenter(branch.lngLat, { animate: true });
+      mapglMap.setZoom(15);
+      if (mapglMarker) mapglMarker.setCoordinates(branch.lngLat);
+    } else if (dg2Map && window.DG) {
+      const latLng = [branch.lngLat[1], branch.lngLat[0]];
+      dg2Map.setView(latLng, 15);
+      if (dg2Marker) {
+        dg2Marker.setLatLng(latLng);
+        dg2Marker.bindPopup('<b>' + branch.name + '</b><br>' + branch.addr).openPopup();
+      }
+    }
+  }
+
+  async function mountDg2Fallback(container, branch) {
+    await loadExternalScript('https://maps.api.2gis.ru/2.0/loader.js?pkg=full', () => window.DG && window.DG.then);
+    window.DG.then(function() {
+      if (!document.body.contains(container)) return;
+      container.innerHTML = '';
+      const latLng = [branch.lngLat[1], branch.lngLat[0]];
+      dg2Map = window.DG.map(container.id, { center: latLng, zoom: 15 });
+      dg2Marker = window.DG.marker(latLng)
+        .addTo(dg2Map)
+        .bindPopup('<b>' + branch.name + '</b><br>' + branch.addr)
+        .openPopup();
+      setTimeout(() => dg2Map && dg2Map.invalidateSize(), 250);
+    });
+  }
+
+  async function buildMapInside(container, branch) {
+    if (isRendering) return;
+    isRendering = true;
+    try {
+      if (mapglMap) {
+        try { mapglMap.destroy(); } catch (_) {}
+        mapglMap = null;
+        mapglMarker = null;
+      }
+      dg2Map = null;
+      dg2Marker = null;
+      container.innerHTML = '';
+
+      if (activeKey) {
+        try {
+          await loadExternalScript('https://mapgl.2gis.com/api/js/v1', () => !!window.mapgl);
+          mapglMap = new window.mapgl.Map(container.id, {
+            center: branch.lngLat,
+            zoom: 15,
+            key: activeKey
+          });
+          mapglMarker = new window.mapgl.Marker(mapglMap, {
+            coordinates: branch.lngLat
+          });
+          // Если MapGL отклонил ключ или не создал canvas за 2.5 сек — переключаемся на 2GIS 2.0
+          setTimeout(() => {
+            if (document.body.contains(container) && !container.querySelector('canvas')) {
+              mountDg2Fallback(container, branch).catch(() => {});
+            }
+          }, 2500);
+          return;
+        } catch (_) {}
+      }
+
+      await mountDg2Fallback(container, branch);
+    } finally {
+      isRendering = false;
+    }
+  }
+
+  async function ensureKeyLoaded() {
+    if (activeKey) return activeKey;
+    activeKey = localStorage.getItem('nordic_2gis_key') || EMBEDDED_KEY || '';
+    try {
+      const res = await fetch('/api/config/2gis');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.apiKey && data.apiKey.trim()) {
+          activeKey = data.apiKey.trim();
+        }
+      }
+    } catch (_) {}
+    return activeKey;
+  }
+
+  async function sync2GisWidget() {
+    const found = findRightPanel();
+    if (!found || !found.panel) return;
+
+    // Кнопка увеличения / уменьшения высоты карты
+    if (!document.getElementById('toggle2GisSizeBtn')) {
+      const coordsEl = Array.from(found.panel.querySelectorAll('*'))
+        .find(el => el.children.length === 0 && /43\.\d+,\s*76\.\d+/.test(el.textContent || ''));
+      if (coordsEl && coordsEl.parentElement) {
+        const sizeBtn = document.createElement('button');
+        sizeBtn.id = 'toggle2GisSizeBtn';
+        sizeBtn.type = 'button';
+        sizeBtn.textContent = 'Карта больше';
+        sizeBtn.style.cssText = 'margin-left:10px;padding:4px 10px;border-radius:999px;border:1px solid rgba(15,76,92,0.35);background:#f0fdfa;color:#0f4c5c;font-size:11px;font-weight:700;cursor:pointer;';
+        sizeBtn.onclick = function() {
+          const c = document.getElementById('native2gisCanvas');
+          if (!c) return;
+          const expanded = c.dataset.expanded === '1';
+          c.style.height = expanded ? '450px' : '620px';
+          c.dataset.expanded = expanded ? '0' : '1';
+          sizeBtn.textContent = expanded ? 'Карта больше' : 'Обычный размер';
+          setTimeout(() => {
+            if (mapglMap && typeof mapglMap.invalidateSize === 'function') mapglMap.invalidateSize();
+            if (dg2Map && typeof dg2Map.invalidateSize === 'function') dg2Map.invalidateSize();
+          }, 260);
+        };
+        coordsEl.parentElement.appendChild(sizeBtn);
+      }
+    }
+
+    // Добавляем кнопку «Токен 2GIS» рядом с координатами в шапке правой карточки
+    if (!document.getElementById('inline2GisKeyBtn')) {
+      const coordsEl = Array.from(found.panel.querySelectorAll('*'))
+        .find(el => el.children.length === 0 && /43\.\d+,\s*76\.\d+/.test(el.textContent || ''));
+      if (coordsEl && coordsEl.parentElement) {
+        const btn = document.createElement('button');
+        btn.id = 'inline2GisKeyBtn';
+        btn.type = 'button';
+        btn.textContent = 'Токен 2GIS';
+        btn.style.cssText = 'margin-left:10px;padding:4px 10px;border-radius:999px;border:1px solid #0f4c5c;background:#ffffff;color:#0f4c5c;font-size:11px;font-weight:700;cursor:pointer;';
+        btn.onclick = async function() {
+          const entered = prompt('Вставьте ваш API-токен 2GIS (MapGL):', activeKey);
+          if (entered === null) return;
+          activeKey = entered.trim();
+          localStorage.setItem('nordic_2gis_key', activeKey);
+          const jwt = getJwt();
+          if (jwt) {
+            await fetch('/api/config/2gis', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt },
+              body: JSON.stringify({ apiKey: activeKey })
+            }).catch(() => {});
+          }
+          const c = document.getElementById('native2gisCanvas');
+          if (c) await buildMapInside(c, detectBranch(found.panel.textContent));
+        };
+        coordsEl.parentElement.appendChild(btn);
+      }
+    }
+
+    const branch = detectBranch(found.panel.textContent);
+    const sig = branch.lngLat.join(',');
+    let canvas = document.getElementById('native2gisCanvas');
+
+    if (!canvas) {
+      canvas = document.createElement('div');
+      canvas.id = 'native2gisCanvas';
+      canvas.style.cssText = 'width:100%;height:450px;min-height:420px;border-radius:12px;transition:height .25s ease;margin:14px 0;overflow:hidden;border:1px solid rgba(15,76,92,0.22);background:#e6f0f0;position:relative;z-index:1;';
+      if (found.actionRow && found.actionRow.parentElement === found.panel) {
+        found.panel.insertBefore(canvas, found.actionRow);
+      } else {
+        found.panel.appendChild(canvas);
+      }
+      renderedBranchSig = sig;
+      await ensureKeyLoaded();
+      await buildMapInside(canvas, branch);
+    } else if (sig !== renderedBranchSig) {
+      renderedBranchSig = sig;
+      moveCamera(branch);
+    }
+  }
+
+  const observer = new MutationObserver(() => {
+    sync2GisWidget();
+  });
+
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+  }
+  setInterval(sync2GisWidget, 600);
+})();
+</script>
+<!-- NORDIC CLOUDINARY UPLOADER -->
+<style>
+  .nc-dropzone {
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1.5px dashed #0f4c5c;
+    border-radius: 12px;
+    background: #f0fdfa;
+    color: #0f172a;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .nc-dropzone:hover, .nc-dropzone.dragover {
+    background: #ccfbf1;
+    border-color: #0d9488;
+  }
+  .nc-dz-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nc-dz-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #0f4c5c;
+    color: #fff;
+  }
+  .nc-dz-preview {
+    margin-top: 8px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+  }
+  .nc-dz-preview img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 7px;
+  }
+  #ncModalBg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.55);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .nc-modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(0,0,0,.22);
+    color: #0f172a;
+  }
+  .nc-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+</style>
+
+<div id="ncModalBg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="nc-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:18px;font-weight:800;">☁️ Настройка Cloudinary CDN</h3>
+      <button type="button" onclick="document.getElementById('ncModalBg').style.display='none'" style="border:none;background:none;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:#475569;margin:0 0 12px;line-height:1.45;">
+      Возьмите бесплатные ключи в <b>Cloudinary Console → Settings → API Keys</b>. После сохранения все фото будут загружаться в облако с авто-сжатием WebP.
+    </p>
+    <label style="font-size:12px;font-weight:700;">Cloud Name</label>
+    <input id="ncCloudName" class="nc-input" placeholder="например: dxyz123abc">
+    <label style="font-size:12px;font-weight:700;">API Key</label>
+    <input id="ncApiKey" class="nc-input" placeholder="например: 849201948271635">
+    <label style="font-size:12px;font-weight:700;">API Secret</label>
+    <input id="ncApiSecret" type="password" class="nc-input" placeholder="••••••••••••••••••••••••">
+    <div id="ncCfgMsg" style="font-size:12px;margin-bottom:10px;font-weight:600;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" onclick="document.getElementById('ncModalBg').style.display='none'" style="padding:8px 14px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">Закрыть</button>
+      <button type="button" onclick="saveCloudinaryKeys()" style="padding:8px 16px;border-radius:9px;border:none;background:#0f4c5c;color:#fff;font-weight:700;cursor:pointer;">Сохранить ключи</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  let mediaStatus = { configured: false, cloudName: '' };
+
+  async function refreshMediaStatus() {
+    try {
+      const r = await fetch('/api/media/status');
+      if (r.ok) {
+        mediaStatus = await r.json();
+        document.querySelectorAll('.nc-dz-badge').forEach(b => {
+          b.textContent = mediaStatus.configured ? ('Cloudinary: ' + mediaStatus.cloudName) : 'Локально (настроить облако)';
+          b.style.background = mediaStatus.configured ? '#0f4c5c' : '#d97706';
+        });
+      }
+    } catch (_) {}
+  }
+
+  window.openCloudinaryModal = function(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('ncCloudName').value = mediaStatus.cloudName || '';
+    document.getElementById('ncCfgMsg').textContent = '';
+    document.getElementById('ncModalBg').style.display = 'flex';
+  };
+
+  window.saveCloudinaryKeys = async function() {
+    const msg = document.getElementById('ncCfgMsg');
+    msg.style.color = '#0f4c5c';
+    msg.textContent = 'Сохранение...';
+    const r = await fetch('/api/media/config', {
+      method: 'POST',
+      headers: npmHeaders(true),
+      body: JSON.stringify({
+        cloudName: document.getElementById('ncCloudName').value,
+        apiKey: document.getElementById('ncApiKey').value,
+        apiSecret: document.getElementById('ncApiSecret').value
+      })
+    });
+    const d = await r.json();
+    if (r.ok && d.success) {
+      msg.style.color = '#16a34a';
+      msg.textContent = '✓ Ключи сохранены! Теперь фото загружаются в Cloudinary CDN.';
+      await refreshMediaStatus();
+      setTimeout(() => { document.getElementById('ncModalBg').style.display = 'none'; }, 900);
+    } else {
+      msg.style.color = '#dc2626';
+      msg.textContent = d.message || 'Ошибка сохранения';
+    }
+  };
+
+  function setNativeInputValue(input, val) {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    setter.call(input, val);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  async function handleFileUpload(file, targetInput, statusEl, prevBox) {
+    if (!file) return;
+    statusEl.textContent = '⏳ Загрузка ' + file.name + '...';
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+      const r = await fetch('/api/media/upload', { method: 'POST', body: fd });
+      const d = await r.json();
+      if (!r.ok || d.error) {
+        statusEl.textContent = '❌ ' + (d.error || 'Ошибка загрузки');
+        return;
+      }
+      setNativeInputValue(targetInput, d.url);
+      const kb = Math.round((d.bytes || file.size) / 1024);
+      statusEl.textContent = '✅ Загружено (' + kb + ' КБ • ' + (d.provider === 'cloudinary' ? 'Cloudinary WebP CDN' : 'Локальный сервер') + ')';
+      prevBox.style.display = 'flex';
+      prevBox.querySelector('img').src = d.url;
+      prevBox.querySelector('.nc-prev-url').textContent = d.url;
+    } catch (err) {
+      statusEl.textContent = '❌ Ошибка сети: ' + err.message;
+    }
+  }
+
+  function attachDropzones() {
+    const inputs = Array.from(document.querySelectorAll('input[type="text"], input[type="url"], input:not([type])'));
+    inputs.forEach(inp => {
+      if (inp.dataset.ncAttached || inp.id.startsWith('nc')) return;
+      const hint = ((inp.placeholder || '') + ' ' + (inp.name || '') + ' ' + (inp.id || '')).toLowerCase();
+      const labelText = inp.previousElementSibling ? (inp.previousElementSibling.textContent || '').toLowerCase() : '';
+      if (!/(image|img|photo|url|фото|изображ|картинк)/i.test(hint + ' ' + labelText)) return;
+      if (inp.offsetParent === null) return;
+
+      inp.dataset.ncAttached = '1';
+      const dz = document.createElement('div');
+      dz.className = 'nc-dropzone';
+      dz.innerHTML = `
+        <div class="nc-dz-row">
+          <span class="nc-dz-text">📁 <b>Перетащите фото с MacBook</b> или нажмите для выбора</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="nc-dz-badge">${mediaStatus.configured ? 'Cloudinary: ' + mediaStatus.cloudName : 'Локально (настроить облако)'}</span>
+            <button type="button" onclick="openCloudinaryModal(event)" style="border:1px solid #0f4c5c;background:#fff;color:#0f4c5c;border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;cursor:pointer;">⚙ Ключи</button>
+          </div>
+        </div>
+        <div class="nc-dz-preview">
+          <img src="" alt="preview">
+          <div style="overflow:hidden;">
+            <div style="font-weight:700;font-size:11.5px;color:#0f4c5c;">Ссылка автоматически подставлена в товар:</div>
+            <div class="nc-prev-url" style="font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:290px;"></div>
+          </div>
+        </div>
+      `;
+
+      const filePicker = document.createElement('input');
+      filePicker.type = 'file';
+      filePicker.accept = 'image/*';
+      filePicker.style.display = 'none';
+
+      const statusEl = dz.querySelector('.nc-dz-text');
+      const prevBox = dz.querySelector('.nc-dz-preview');
+
+      dz.onclick = (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        filePicker.click();
+      };
+      filePicker.onchange = () => handleFileUpload(filePicker.files[0], inp, statusEl, prevBox);
+      dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('dragover'); };
+      dz.ondragleave = () => dz.classList.remove('dragover');
+      dz.ondrop = (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFileUpload(e.dataTransfer.files[0], inp, statusEl, prevBox);
+        }
+      };
+
+      inp.insertAdjacentElement('afterend', dz);
+      dz.insertAdjacentElement('afterend', filePicker);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    refreshMediaStatus();
+    attachDropzones();
+    setInterval(attachDropzones, 1000);
+  });
+})();
+</script>
+<!-- NORDIC MODERN UI & ICONS -->
+<style>
+  #npmFloatBtn {
+    position: fixed !important;
+    bottom: 22px !important;
+    left: 22px !important;
+    z-index: 2147483000 !important;
+    pointer-events: auto !important;
+    padding: 11px 18px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: linear-gradient(135deg, #0f4c5c 0%, #16657a 100%) !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    box-shadow: 0 12px 28px rgba(15, 76, 92, 0.32) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #npmFloatBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(15, 76, 92, 0.42) !important;
+  }
+  #npmOverlay {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
+    z-index: 2147483647 !important;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .npm-dialog {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(15, 23, 42, 0.24);
+    color: #0f172a;
+  }
+  .npm-head {
+    padding: 18px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+  }
+  .npm-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
+  .npm-form-box {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .npm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .npm-grid { grid-template-columns: 1fr; } }
+  .npm-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .npm-field input, .npm-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13.5px;
+    background: #fff;
+    color: #0f172a;
+  }
+  .npm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .npm-table th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .npm-table td { padding: 11px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .npm-btn {
+    padding: 8px 14px;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .npm-btn:hover { background: #f1f5f9; }
+  .npm-btn-primary { background: #0f4c5c; border-color: #0f4c5c; color: #fff; }
+  .npm-btn-primary:hover { background: #136175; }
+  .npm-btn-danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  .npm-btn-danger:hover { background: #fee2e2; }
+</style>
+
+<button id="npmFloatBtn" type="button">
+  <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  <span>Управление товарами</span>
+</button>
+
+<div id="npmOverlay">
+  <div class="npm-dialog">
+    <div class="npm-head">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;border-radius:12px;background:#eef6f8;color:#0f4c5c;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;">Каталог товаров</h3>
+          <div style="font-size:12.5px;color:#64748b;">Добавление позиций, цены, остатки и облачная загрузка фото</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="npm-btn" id="npmCloudKeysBtn">
+          <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>Cloudinary</span>
+        </button>
+        <button type="button" class="npm-btn npm-btn-primary" id="npmAddBtn">
+          <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Добавить товар</span>
+        </button>
+        <button type="button" class="npm-btn" id="npmCloseBtn" aria-label="Закрыть">
+          <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="npm-body">
+      <div id="npmFormBox" class="npm-form-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong id="npmFormTitle" style="font-size:15px;">Новый товар</strong>
+          <button type="button" class="npm-btn" id="npmCancelFormBtn">Отмена</button>
+        </div>
+        <input type="hidden" id="npmProdId">
+        <div class="npm-grid">
+          <div class="npm-field">
+            <label>Название товара *</label>
+            <input id="npmProdName" placeholder="Например: MacBook Pro 14 M4">
+          </div>
+          <div class="npm-field">
+            <label>Категория</label>
+            <input id="npmProdCategory" list="npmCatList" placeholder="Ноутбуки">
+            <datalist id="npmCatList">
+              <option value="Ноутбуки">
+              <option value="Смартфоны">
+              <option value="Наушники">
+              <option value="Умные часы">
+              <option value="Аксессуары">
+            </datalist>
+          </div>
+          <div class="npm-field">
+            <label>Бренд</label>
+            <input id="npmProdBrand" placeholder="Apple">
+          </div>
+          <div class="npm-field">
+            <label>Цена (в тенге ₸) *</label>
+            <input id="npmProdPrice" type="number" placeholder="750000">
+          </div>
+          <div class="npm-field">
+            <label>Остаток на складе (шт.)</label>
+            <input id="npmProdStock" type="number" value="10">
+          </div>
+          <div class="npm-field">
+            <label>Ссылка на фото (или загрузите файл ниже)</label>
+            <input id="npmProdImg" placeholder="https://res.cloudinary.com/...">
+          </div>
+        </div>
+
+        <div style="margin-top:10px;padding:12px 14px;border:1.5px dashed #0f4c5c;border-radius:12px;background:#f0fdfa;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span id="npmUploadStatus" style="font-size:12.5px;font-weight:600;color:#0f4c5c;display:inline-flex;align-items:center;gap:6px;">
+              <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Загрузить фото с MacBook (Cloudinary / Локально)</span>
+            </span>
+            <button type="button" class="npm-btn" id="npmPickFileBtn">Выбрать файл</button>
+          </div>
+          <input id="npmFileInput" type="file" accept="image/*" style="display:none;">
+          <img id="npmImgPreview" src="" alt="" style="display:none;margin-top:10px;width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;">
+        </div>
+
+        <div class="npm-field" style="margin-top:10px;">
+          <label>Описание и характеристики</label>
+          <textarea id="npmProdDesc" rows="2" placeholder="Краткое описание модели..."></textarea>
+        </div>
+
+        <div id="npmSaveMsg" style="margin-top:8px;font-size:12.5px;font-weight:700;"></div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="npm-btn" id="npmCloseFormBtn">Закрыть форму</button>
+          <button type="button" class="npm-btn npm-btn-primary" id="npmSaveBtn">
+            <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Сохранить товар</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <input id="npmSearchInput" placeholder="Поиск товара по названию или категории..." style="width:100%;box-sizing:border-box;padding:10px 14px;border:1px solid #cbd5e1;border-radius:11px;font-size:13px;">
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="npm-table">
+          <thead>
+            <tr>
+              <th>Фото</th>
+              <th>Название / Категория</th>
+              <th>Цена</th>
+              <th>Остаток</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="npmTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  /* 1. Векторные SVG-иконки вместо стандартных системных эмодзи */
+  const SVG_ICONS = {
+    cart: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>',
+    bag: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    search: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    user: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    pin: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    sparkles: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+    card: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>',
+    star: '<svg class="nd-ico" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    truck: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+    shield: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
+    box: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+    heart: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    send: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+    phone: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    laptop: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" x2="22" y1="20" y2="20"/></svg>',
+    smartphone: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>',
+    headphones: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+    watch: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg>',
+    zap: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    check: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>',
+    chat: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    settings: '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+  };
+
+  const EMOJI_MAP = {
+    '🛒': SVG_ICONS.cart,
+    '🛍️': SVG_ICONS.bag, '🛍': SVG_ICONS.bag,
+    '🔍': SVG_ICONS.search, '🔎': SVG_ICONS.search,
+    '👤': SVG_ICONS.user, '👥': SVG_ICONS.user,
+    '📍': SVG_ICONS.pin, '🗺️': SVG_ICONS.pin, '🗺': SVG_ICONS.pin,
+    '🤖': SVG_ICONS.sparkles, '✨': SVG_ICONS.sparkles, '🧠': SVG_ICONS.sparkles,
+    '💳': SVG_ICONS.card, '💰': SVG_ICONS.card, '💵': SVG_ICONS.card,
+    '⭐': SVG_ICONS.star, '🌟': SVG_ICONS.star, '★': SVG_ICONS.star,
+    '🚚': SVG_ICONS.truck, '🚀': SVG_ICONS.zap,
+    '🛡️': SVG_ICONS.shield, '🛡': SVG_ICONS.shield, '🔒': SVG_ICONS.shield,
+    '📦': SVG_ICONS.box, '🎁': SVG_ICONS.box,
+    '❤️': SVG_ICONS.heart, '❤': SVG_ICONS.heart, '🤍': SVG_ICONS.heart,
+    '✈️': SVG_ICONS.send, '✈': SVG_ICONS.send, '📲': SVG_ICONS.send,
+    '📞': SVG_ICONS.phone, '☎️': SVG_ICONS.phone,
+    '💻': SVG_ICONS.laptop, '🖥️': SVG_ICONS.laptop,
+    '📱': SVG_ICONS.smartphone,
+    '🎧': SVG_ICONS.headphones,
+    '⌚': SVG_ICONS.watch,
+    '⚡': SVG_ICONS.zap, '🔥': SVG_ICONS.zap,
+    '✅': SVG_ICONS.check, '✔️': SVG_ICONS.check,
+    '💬': SVG_ICONS.chat,
+    '⚙️': SVG_ICONS.settings, '⚙': SVG_ICONS.settings
+  };
+
+  const EMOJI_REGEX = new RegExp(
+    Object.keys(EMOJI_MAP).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g'
+  );
+
+  function upgradeIconsInRoot(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const targets = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent) continue;
+      const tag = parent.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'OPTION' || tag === 'CODE' || tag === 'PRE') continue;
+      if (EMOJI_REGEX.test(node.nodeValue)) {
+        targets.push(node);
+      }
+      EMOJI_REGEX.lastIndex = 0;
+    }
+    targets.forEach(txtNode => {
+      const span = document.createElement('span');
+      span.style.display = 'contents';
+      const escaped = txtNode.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      span.innerHTML = escaped.replace(EMOJI_REGEX, m => EMOJI_MAP[m] || m);
+      if (txtNode.parentNode) {
+        txtNode.parentNode.replaceChild(span, txtNode);
+      }
+    });
+  }
+
+  let iconRaf = null;
+  function scheduleIconUpgrade() {
+    if (iconRaf) return;
+    iconRaf = requestAnimationFrame(() => {
+      iconRaf = null;
+      upgradeIconsInRoot(document.body);
+    });
+  }
+
+  /* 2. Управление каталогом товаров */
+  let adminProductsCache = [];
+  let catalogChanged = false;
+
+  async function fetchAdminProducts() {
+    const tbody = document.getElementById('npmTableBody');
+    tbody.innerHTML = '<tr><td colspan="5" style="color:#64748b;">Загрузка товаров...</td></tr>';
+    try {
+      const r = await fetch('/api/admin/products?_t=' + Date.now());
+      if (r.ok) {
+        adminProductsCache = await r.json();
+        renderAdminProductsTable();
+      } else {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#dc2626;">Ошибка загрузки списка (HTTP ' + r.status + ')</td></tr>';
+      }
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:#dc2626;">Ошибка сети: ' + e.message + '</td></tr>';
+    }
+  }
+
+  function renderAdminProductsTable() {
+    const q = (document.getElementById('npmSearchInput').value || '').toLowerCase();
+    const list = adminProductsCache.filter(p =>
+      (p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q)
+    );
+    const tbody = document.getElementById('npmTableBody');
+    tbody.innerHTML = list.length ? list.map(p => `
+      <tr>
+        <td><img src="${p.imageUrl || 'https://placehold.co/60x60?text=Tech'}" style="width:46px;height:46px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0;"></td>
+        <td>
+          <div style="font-weight:700;color:#0f172a;">${p.name || 'Без названия'}</div>
+          <div style="font-size:11.5px;color:#64748b;">${p.category || 'Электроника'} ${p.brand ? '• ' + p.brand : ''}</div>
+        </td>
+        <td style="font-weight:700;color:#0f4c5c;white-space:nowrap;font-variant-numeric:tabular-nums;">${Math.round(Number(p.price || 0)).toLocaleString('ru-RU')} ₸</td>
+        <td><b>${p.stock ?? 0}</b> шт.</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="npm-btn" onclick="window.npmEdit(${p.id})">
+            <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            <span>Изменить</span>
+          </button>
+          <button type="button" class="npm-btn npm-btn-danger" onclick="window.npmDelete(${p.id})" aria-label="Удалить">
+            <svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          </button>
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="5" style="color:#64748b;">Товары не найдены</td></tr>';
+  }
+
+  function openProductForm(prod) {
+    document.getElementById('npmFormBox').style.display = 'block';
+    document.getElementById('npmSaveMsg').textContent = '';
+    document.getElementById('npmFormTitle').textContent = prod ? ('Редактирование: ' + prod.name) : 'Добавление нового товара';
+    document.getElementById('npmProdId').value = prod ? prod.id : '';
+    document.getElementById('npmProdName').value = prod ? (prod.name || '') : '';
+    document.getElementById('npmProdCategory').value = prod ? (prod.category || '') : 'Ноутбуки';
+    document.getElementById('npmProdBrand').value = prod ? (prod.brand || '') : '';
+    document.getElementById('npmProdPrice').value = prod ? (prod.price || '') : '';
+    document.getElementById('npmProdStock').value = prod ? (prod.stock ?? 10) : 10;
+    document.getElementById('npmProdImg').value = prod ? (prod.imageUrl || '') : '';
+    document.getElementById('npmProdDesc').value = prod ? (prod.description || '') : '';
+    document.getElementById('npmUploadStatus').innerHTML = '<svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Загрузить фото с MacBook (Cloudinary / Локально)</span>';
+
+    const prev = document.getElementById('npmImgPreview');
+    if (prod && prod.imageUrl) {
+      prev.src = prod.imageUrl;
+      prev.style.display = 'block';
+    } else {
+      prev.style.display = 'none';
+    }
+  }
+
+  function closeProductForm() {
+    document.getElementById('npmFormBox').style.display = 'none';
+  }
+
+  window.npmEdit = function(id) {
+    const prod = adminProductsCache.find(x => String(x.id) === String(id));
+    if (prod) openProductForm(prod);
+  };
+
+  window.npmDelete = async function(id) {
+    if (!confirm('Удалить этот товар из каталога?')) return;
+    const r = await fetch('/api/admin/products/' + id, { method: 'DELETE' });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      catalogChanged = true;
+      if (d.message) alert(d.message);
+      await fetchAdminProducts();
+    }
+  };
+
+  async function uploadProductPhoto(file) {
+    if (!file) return;
+    const st = document.getElementById('npmUploadStatus');
+    st.textContent = 'Загрузка ' + file.name + '...';
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+      const r = await fetch('/api/media/upload', { method: 'POST', body: fd });
+      const d = await r.json();
+      if (!r.ok || d.error) {
+        st.textContent = 'Ошибка: ' + (d.error || 'не удалось загрузить');
+        return;
+      }
+      document.getElementById('npmProdImg').value = d.url;
+      const prev = document.getElementById('npmImgPreview');
+      prev.src = d.url;
+      prev.style.display = 'block';
+      st.textContent = 'Фото загружено (' + (d.provider === 'cloudinary' ? 'Cloudinary CDN' : 'Локально') + ')';
+    } catch (e) {
+      st.textContent = 'Ошибка сети: ' + e.message;
+    }
+  }
+
+  async function saveProductItem() {
+    const msg = document.getElementById('npmSaveMsg');
+    const id = document.getElementById('npmProdId').value;
+    const payload = {
+      name: document.getElementById('npmProdName').value.trim(),
+      category: document.getElementById('npmProdCategory').value.trim() || 'Электроника',
+      brand: document.getElementById('npmProdBrand').value.trim(),
+      price: Number(document.getElementById('npmProdPrice').value || 0),
+      stock: Number(document.getElementById('npmProdStock').value || 0),
+      imageUrl: document.getElementById('npmProdImg').value.trim(),
+      description: document.getElementById('npmProdDesc').value.trim()
+    };
+    if (!payload.name || payload.price <= 0) {
+      msg.style.color = '#dc2626';
+      msg.textContent = 'Укажите название товара и цену больше 0';
+      return;
+    }
+    msg.style.color = '#0f4c5c';
+    msg.textContent = 'Сохранение в PostgreSQL...';
+    try {
+      const url = id ? ('/api/admin/products/' + id) : '/api/admin/products';
+      const method = id ? 'PUT' : 'POST';
+      const r = await fetch(url, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && !d.error) {
+        catalogChanged = true;
+        msg.style.color = '#16a34a';
+        msg.textContent = 'Товар сохранён';
+        closeProductForm();
+        await fetchAdminProducts();
+      } else {
+        msg.style.color = '#dc2626';
+        msg.textContent = d.error || ('Ошибка сохранения (HTTP ' + r.status + ')');
+      }
+    } catch (e) {
+      msg.style.color = '#dc2626';
+      msg.textContent = 'Ошибка сети: ' + e.message;
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('npmOverlay').style.display = 'none';
+    if (catalogChanged) window.location.reload();
+  }
+
+  document.getElementById('npmFloatBtn').addEventListener('click', function() {
+    document.getElementById('npmOverlay').style.display = 'flex';
+    fetchAdminProducts();
+  });
+  document.getElementById('npmOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.getElementById('npmCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('npmAddBtn').addEventListener('click', function() { openProductForm(null); });
+  document.getElementById('npmCancelFormBtn').addEventListener('click', closeProductForm);
+  document.getElementById('npmCloseFormBtn').addEventListener('click', closeProductForm);
+  document.getElementById('npmSaveBtn').addEventListener('click', saveProductItem);
+  document.getElementById('npmSearchInput').addEventListener('input', renderAdminProductsTable);
+  document.getElementById('npmPickFileBtn').addEventListener('click', function() {
+    document.getElementById('npmFileInput').click();
+  });
+  document.getElementById('npmFileInput').addEventListener('change', function() {
+    uploadProductPhoto(this.files[0]);
+  });
+  document.getElementById('npmCloudKeysBtn').addEventListener('click', function(e) {
+    if (window.openCloudinaryModal) window.openCloudinaryModal(e);
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleIconUpgrade);
+  } else {
+    scheduleIconUpgrade();
+  }
+  const obs = new MutationObserver(scheduleIconUpgrade);
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>

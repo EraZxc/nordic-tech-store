@@ -17,18 +17,18 @@ public class TelegramController {
     }
 
     @GetMapping("/status")
-    public ResponseEntity> getStatus() {
+    public ResponseEntity<?> getStatus() {
         return ResponseEntity.ok(telegramService.getStatus());
     }
 
     @PostMapping("/config")
-    public ResponseEntity> updateConfig(@RequestBody Map<String, String> body) {
+    public ResponseEntity<?> updateConfig(@RequestBody Map<String, String> body) {
         telegramService.updateConfig(body.get("botToken"), body.get("chatId"));
         return ResponseEntity.ok(telegramService.getStatus());
     }
 
     @PostMapping("/test")
-    public ResponseEntity> sendTest() {
+    public ResponseEntity<?> sendTest() {
         if (telegramService.sendTestMessage()) {
             return ResponseEntity.ok(Map.of(
                     "success", true,

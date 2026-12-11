@@ -1,6 +1,8 @@
 
 package com.nordic.store.controller;
 
+import com.nordic.store.service.TelegramService;
+
 import com.nordic.store.model.Order;
 import com.nordic.store.model.OrderItem;
 import com.nordic.store.model.Product;
@@ -25,9 +27,12 @@ public class PaymentController {
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
 
+    private final TelegramService telegramService;
+
     public PaymentController(OrderRepository orderRepository,
                              ProductRepository productRepository,
-                             UserRepository userRepository) {
+                             UserRepository userRepository, TelegramService telegramService) {
+        this.telegramService = telegramService;
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
         this.userRepository = userRepository;
@@ -97,6 +102,7 @@ public class PaymentController {
             order.setTransactionId(null);
 
             Order saved = orderRepository.save(order);
+        telegramService.notifyPaymentConfirmed(order);
 
             return ResponseEntity.ok(saved);
 
@@ -173,6 +179,7 @@ public class PaymentController {
             order.getItems().add(item);
 
             Order saved = orderRepository.save(order);
+        telegramService.notifyPaymentConfirmed(order);
 
             return ResponseEntity.ok(saved);
 

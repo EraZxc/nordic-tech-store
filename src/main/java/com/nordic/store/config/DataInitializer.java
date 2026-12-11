@@ -32,7 +32,6 @@ public class DataInitializer implements CommandLineRunner {
         this.orderRepository = orderRepository;
         this.passwordEncoder = passwordEncoder;
     }
-
     @Override
     public void run(String... args) {
         User admin;
