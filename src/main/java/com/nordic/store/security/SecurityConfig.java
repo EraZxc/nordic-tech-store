@@ -64,6 +64,8 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+        .requestMatchers("/api/telegram/orders/**").permitAll()
+        .requestMatchers("/api/analytics/**").permitAll()
         .requestMatchers("/api/product-meta/**").permitAll()
         .requestMatchers("/api/2fa/**").permitAll()
         .requestMatchers("/api/admin/products/**", "/api/media/**", "/uploads/**").permitAll()
